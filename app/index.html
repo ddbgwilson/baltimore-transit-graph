@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baltimore Transit Graph</title>
+<style>
+:root { --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1d1b; --muted:#66665f; --line:#d9d9d2;
+  --bus:#2f6fb5; --lr:#2e8b57; --metro:#8a4fb0; --walk:#9a9a92; --cut:#d62828; --path:#e07a00; --route:#0a8f6a; --visit:#f4b942; }
+@media (prefers-color-scheme: dark) { :root { --bg:#15161a; --panel:#1f2026; --ink:#ececec; --muted:#a0a0a8; --line:#34353d; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.45 system-ui, Segoe UI, sans-serif; }
+header { padding:10px 16px; border-bottom:1px solid var(--line); display:flex; gap:16px; flex-wrap:wrap; align-items:baseline; }
+h1 { font-size:17px; margin:0; }
+#stats { color:var(--muted); }
+main { display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:12px; padding:12px 16px; }
+@media (max-width:900px) { main { grid-template-columns:1fr; } }
+#map { width:100%; height:72vh; min-height:420px; background:var(--panel); border:1px solid var(--line); border-radius:8px; touch-action:none; cursor:grab; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin-bottom:10px; }
+.panel h2 { font-size:13px; margin:0 0 6px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+label { display:block; margin:4px 0; }
+select, input[type=number] { width:100%; padding:4px; background:var(--bg); color:var(--ink); border:1px solid var(--line); border-radius:4px; }
+.row { display:flex; gap:8px; } .row > * { flex:1; }
+button { padding:5px 9px; border:1px solid var(--line); background:var(--bg); color:var(--ink); border-radius:5px; cursor:pointer; }
+button:hover { border-color:var(--muted); }
+.legend span { display:inline-block; margin-right:10px; } .legend i { display:inline-block; width:18px; height:4px; vertical-align:middle; margin-right:4px; }
+#out { white-space:pre-wrap; font-size:13px; }
+#err { color:var(--cut); }
+.arc { display:flex; gap:6px; align-items:center; margin:3px 0; font-size:13px; }
+.arc input[type=number] { width:70px; }
+text { font-size:9px; fill:var(--ink); pointer-events:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Baltimore Transit Graph</h1>
+  <span id="stats"></span><span id="err"></span>
+</header>
+<main>
+  <svg id="map" role="img" aria-label="Transit network map"></svg>
+  <aside>
+    <div class="panel">
+      <h2>Route</h2>
+      <label>Origin <select id="src"></select></label>
+      <label>Destination <select id="dst"></select></label>
+      <div class="row">
+        <label>Max transfers <input id="K" type="number" min="0" placeholder="none"></label>
+        <label>Boarding penalty (min) <input id="P" type="number" min="0" step="0.5" value="0"></label>
+      </div>
+      <small>Click a stop on the map to choose it as origin (first click) or destination (second click).</small>
+    </div>
+    <div class="panel">
+      <h2>Algorithm demo</h2>
+      <label><select id="algo">
+        <option value="bfs">BFS (hops, directed)</option>
+        <option value="dfs">DFS (preorder, directed)</option>
+        <option value="dijkstra">Dijkstra (settled in order of distance)</option>
+      </select></label>
+      <label>Step <input id="step" type="range" min="0" max="0" value="0"></label>
+      <div class="row"><button id="play">Play</button><button id="showall">Show all</button></div>
+      <label><input id="cuts" type="checkbox" checked> Highlight bridges and articulation points</label>
+      <div class="legend">
+        <span><i style="background:var(--bus)"></i>bus</span><span><i style="background:var(--lr)"></i>light rail</span>
+        <span><i style="background:var(--metro)"></i>Metro</span><span><i style="background:var(--walk)"></i>walk</span><br>
+        <span><i style="background:var(--cut)"></i>bridge / articulation</span><span><i style="background:var(--path)"></i>Dijkstra path</span>
+        <span><i style="background:var(--route)"></i>constrained route</span>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Edit the graph</h2>
+      <div id="sel">Click a line on the map to edit it, or a stop to close it.</div>
+      <div class="row" style="margin-top:6px"><button id="reset">Reset all edits</button></div>
+    </div>
+    <div class="panel"><h2>Results</h2><div id="out"></div></div>
+  </aside>
+</main>
+<script>
+"use strict";
+const COLORS = { bus:"var(--bus)", light_rail:"var(--lr)", metro:"var(--metro)", walk:"var(--walk)" };
+const $ = id => document.getElementById(id);
+let G = null, vById = {}, pairs = {}, pos = {};
+const S = { src:"", dst:"", removedV:new Set(), removedA:new Set(), weights:{}, selV:null, selPair:null, res:null, step:0, timer:null, clickNext:"src" };
+let view = { x:0, y:0, w:1000, h:700 };
+
+const key = (a, b) => a < b ? a + "|" + b : b + "|" + a;
+const nm = id => (vById[id] ? vById[id].name + " (" + id + ")" : id);
+
+async function init() {
+  G = await (await fetch("/api/graph")).json();
+  const lats = G.vertices.map(v => v.lat), lons = G.vertices.map(v => v.lon);
+  const minLat = Math.min(...lats), maxLat = Math.max(...lats), minLon = Math.min(...lons), maxLon = Math.max(...lons);
+  const k = Math.cos((minLat + maxLat) / 2 * Math.PI / 180);
+  const spanX = (maxLon - minLon) * k || 1, spanY = (maxLat - minLat) || 1, sc = 900 / Math.max(spanX, spanY);
+  view = { x:-30, y:-30, w:spanX * sc + 60, h:spanY * sc + 60 };
+  for (const v of G.vertices) { vById[v.id] = v; pos[v.id] = [(v.lon - minLon) * k * sc, (maxLat - v.lat) * sc]; }
+  for (const a of G.arcs) (pairs[key(a.u, a.v)] ||= []).push(a);
+  const opts = '<option value="">(none)</option>' + G.vertices.slice().sort((a, b) => a.name.localeCompare(b.name))
+    .map(v => `<option value="${v.id}">${v.name} (${v.id})</option>`).join("");
+  $("src").innerHTML = opts; $("dst").innerHTML = opts;
+  $("src").onchange = () => { S.src = $("src").value; run(); };
+  $("dst").onchange = () => { S.dst = $("dst").value; run(); };
+  $("K").onchange = $("P").onchange = run;
+  $("algo").onchange = () => { stopPlay(); S.step = 0; refreshSteps(); draw(); };
+  $("step").oninput = () => { S.step = +$("step").value; draw(); showOut(); };
+  $("cuts").onchange = draw;
+  $("play").onclick = play;
+  $("showall").onclick = () => { stopPlay(); S.step = +$("step").max; $("step").value = S.step; draw(); showOut(); };
+  $("reset").onclick = () => { S.removedV.clear(); S.removedA.clear(); S.weights = {}; S.selV = S.selPair = null; run(); };
+  setupPanZoom();
+  run();
+}
+
+async function run() {
+  $("err").textContent = "";
+  const body = { source:S.src, target:S.dst, removed_vertices:[...S.removedV], removed_arcs:[...S.removedA],
+    weights:S.weights, max_transfers:$("K").value, penalty:$("P").value || 0 };
+  const r = await fetch("/api/compute", { method:"POST", body:JSON.stringify(body) });
+  const j = await r.json();
+  if (!r.ok) { $("err").textContent = j.error; return; }
+  S.res = j; S.step = Math.min(S.step, orderLen());
+  refreshSteps(); draw(); showOut(); showSel();
+}
+
+function order() { const r = S.res; if (!r || !r[$("algo").value]) return []; return r[$("algo").value].order; }
+function orderLen() { return order().length; }
+function refreshSteps() { const s = $("step"); s.max = orderLen(); S.step = Math.min(S.step, orderLen()); s.value = S.step; }
+function stopPlay() { if (S.timer) { clearInterval(S.timer); S.timer = null; $("play").textContent = "Play"; } }
+function play() {
+  if (S.timer) return stopPlay();
+  if (S.step >= orderLen()) S.step = 0;
+  $("play").textContent = "Pause";
+  S.timer = setInterval(() => {
+    if (S.step >= orderLen()) return stopPlay();
+    S.step++; $("step").value = S.step; draw(); showOut();
+  }, 250);
+}
+
+function pathPairs(vs) { const s = new Set(); for (let i = 0; i + 1 < (vs || []).length; i++) s.add(key(vs[i], vs[i + 1])); return s; }
+
+function draw() {
+  const svg = $("map"), res = S.res || {};
+  svg.setAttribute("viewBox", `${view.x} ${view.y} ${view.w} ${view.h}`);
+  const visited = new Set(order().slice(0, S.step));
+  const dpath = pathPairs(res.dijkstra && res.dijkstra.path), cpath = pathPairs(res.constrained && res.constrained.vertices);
+  const bridges = new Set(($("cuts").checked && res.bridges || []).map(b => key(b[0], b[1])));
+  const arts = new Set($("cuts").checked ? res.articulation || [] : []);
+  let h = "";
+  for (const [pk, arcs] of Object.entries(pairs)) {
+    const [a, b] = pk.split("|");
+    if (S.removedV.has(a) || S.removedV.has(b)) continue;
+    const live = arcs.filter(x => !S.removedA.has(x.id));
+    const shown = live.length ? live : arcs;
+    const main = shown.find(x => x.mode !== "walk") || shown[0];
+    const [x1, y1] = pos[a], [x2, y2] = pos[b];
+    let stroke = COLORS[main.mode] || "var(--walk)", w = 2.2, dash = main.mode === "walk" ? "4 3" : "", op = 0.85;
+    if (!live.length) { dash = "2 4"; op = 0.35; }
+    if (bridges.has(pk) && live.length) { stroke = "var(--cut)"; w = 3.6; }
+    h += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${w}" stroke-dasharray="${dash}" opacity="${op}"/>`;
+    if (cpath.has(pk)) h += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--route)" stroke-width="7" opacity=".55"/>`;
+    if (dpath.has(pk)) h += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--path)" stroke-width="4" stroke-dasharray="1 7" stroke-linecap="round"/>`;
+    if (S.selPair === pk) h += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="9" opacity=".18"/>`;
+    h += `<line class="hit" data-pair="${pk}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="transparent" stroke-width="12" style="cursor:pointer"/>`;
+  }
+  for (const v of G.vertices) {
+    if (S.removedV.has(v.id)) { const [x, y] = pos[v.id]; h += `<g data-v="${v.id}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="5" fill="none" stroke="var(--muted)" stroke-dasharray="2 2"/><title>${v.name} (closed)</title></g>`; continue; }
+    const [x, y] = pos[v.id];
+    let fill = COLORS[v.modes.split(/[;,| ]/)[0]] || "var(--bus)", r = 4.5, stroke = "var(--panel)", sw = 1.5;
+    if (visited.has(v.id)) { fill = "var(--visit)"; }
+    if (arts.has(v.id)) { stroke = "var(--cut)"; sw = 3; r = 6; }
+    if (v.id === S.src) { r = 8; stroke = "#000"; sw = 2.5; fill = "var(--route)"; }
+    if (v.id === S.dst) { r = 8; stroke = "#000"; sw = 2.5; fill = "var(--path)"; }
+    h += `<g data-v="${v.id}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/><title>${v.name} (${v.id})</title></g>`;
+    if (v.id === S.src || v.id === S.dst || v.id === S.selV) h += `<text x="${x + 10}" y="${y - 8}" style="font-size:12px;font-weight:600">${v.name}</text>`;
+  }
+  svg.innerHTML = h;
+  svg.querySelectorAll("[data-v]").forEach(el => el.onclick = e => { if (moved) return; e.stopPropagation(); pickVertex(el.dataset.v); });
+  svg.querySelectorAll(".hit").forEach(el => el.onclick = e => { if (moved) return; S.selPair = el.dataset.pair; S.selV = null; showSel(); draw(); });
+}
+
+function pickVertex(id) {
+  S.selV = id; S.selPair = null;
+  if (!S.removedV.has(id)) {
+    if (S.clickNext === "src") { S.src = id; $("src").value = id; S.clickNext = "dst"; }
+    else { S.dst = id; $("dst").value = id; S.clickNext = "src"; }
+  }
+  run();
+}
+
+function showSel() {
+  const el = $("sel");
+  if (S.selV) {
+    const closed = S.removedV.has(S.selV);
+    el.innerHTML = `<b>${nm(S.selV)}</b> <button id="tv">${closed ? "Reopen stop" : "Close stop"}</button>`;
+    $("tv").onclick = () => { closed ? S.removedV.delete(S.selV) : S.removedV.add(S.selV); if (S.src && S.removedV.has(S.src)) { S.src = ""; $("src").value = ""; } if (S.dst && S.removedV.has(S.dst)) { S.dst = ""; $("dst").value = ""; } run(); };
+  } else if (S.selPair) {
+    const arcs = pairs[S.selPair], [a, b] = S.selPair.split("|");
+    el.innerHTML = `<b>${nm(a)} - ${nm(b)}</b><div>` + arcs.map(x => {
+      const w = x.id in S.weights ? S.weights[x.id] : x.w;
+      return `<div class="arc"><input type="checkbox" data-open="${x.id}" ${S.removedA.has(x.id) ? "" : "checked"} title="open"> ${x.u} to ${x.v}, ${x.mode} ${x.service.split(" ")[0]}
+        <input type="number" min="0" step="0.1" data-w="${x.id}" value="${+(+w).toFixed(3)}"> min</div>`;
+    }).join("") + `</div><div class="row"><button id="cc">Close connection</button><button id="oc">Open all</button></div>`;
+    el.querySelectorAll("[data-open]").forEach(c => c.onchange = () => { c.checked ? S.removedA.delete(c.dataset.open) : S.removedA.add(c.dataset.open); run(); });
+    el.querySelectorAll("[data-w]").forEach(c => c.onchange = () => { S.weights[c.dataset.w] = c.value; run(); });
+    $("cc").onclick = () => { arcs.forEach(x => S.removedA.add(x.id)); run(); };
+    $("oc").onclick = () => { arcs.forEach(x => S.removedA.delete(x.id)); run(); };
+  } else el.textContent = "Click a line on the map to edit it, or a stop to close it.";
+}
+
+function showOut() {
+  const r = S.res; if (!r) return;
+  $("stats").textContent = `${r.n_vertices} stops, ${r.n_arcs} arcs open`;
+  const L = [`Open stops ${r.n_vertices}, arcs ${r.n_arcs}, weak components ${r.components.join(", ")}`,
+    `Bridges ${r.bridges.length}, articulation points ${r.articulation.length} (undirected projection)`];
+  const a = $("algo").value, o = order();
+  if (r[a]) {
+    L.push("", { bfs:"BFS", dfs:"DFS", dijkstra:"Dijkstra" }[a] + ` from ${nm(S.src)}: ${o.length} stops reached`);
+    if (S.step > 0) { const v = o[S.step - 1]; L.push(`Step ${S.step}: ${nm(v)}` + (a === "bfs" ? `, ${r.bfs.hops[v]} hops` : a === "dijkstra" ? `, ${r.dijkstra.dist[v].toFixed(2)} min` : "")); }
+  }
+  if (r.dijkstra && S.dst) {
+    L.push("", r.dijkstra.path ? `Shortest path (no boarding penalty): ${r.dijkstra.cost.toFixed(2)} min, ${r.dijkstra.path.length - 1} hops` : "Shortest path: no route");
+    if (r.dijkstra.path) L.push(r.dijkstra.path.map(v => vById[v].name).join(" > "));
+    const c = r.constrained;
+    L.push("", c ? `Constrained route: ${c.cost.toFixed(2)} min (ride ${c.ride_minutes.toFixed(2)} + penalty ${c.penalty_minutes.toFixed(2)}), ${c.transfers} transfers` : "Constrained route: none under these limits");
+    if (c) L.push(c.summary);
+  } else if (!S.src) L.push("", "Choose an origin to run BFS, DFS and Dijkstra.");
+  $("out").textContent = L.join("\n");
+}
+
+let moved = false;
+function setupPanZoom() {
+  const svg = $("map"); let drag = null;
+  svg.addEventListener("pointerdown", e => { drag = { x:e.clientX, y:e.clientY, vx:view.x, vy:view.y }; moved = false; });
+  svg.addEventListener("pointermove", e => {
+    if (!drag) return; const rect = svg.getBoundingClientRect();
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+    if (moved) { view.x = drag.vx - dx * view.w / rect.width; view.y = drag.vy - dy * view.h / rect.height; svg.setAttribute("viewBox", `${view.x} ${view.y} ${view.w} ${view.h}`); }
+  });
+  window.addEventListener("pointerup", () => { drag = null; setTimeout(() => moved = false, 0); });
+  svg.addEventListener("wheel", e => {
+    e.preventDefault(); const rect = svg.getBoundingClientRect(), f = e.deltaY < 0 ? 0.85 : 1 / 0.85;
+    const mx = view.x + (e.clientX - rect.left) / rect.width * view.w, my = view.y + (e.clientY - rect.top) / rect.height * view.h;
+    view.x = mx - (mx - view.x) * f; view.y = my - (my - view.y) * f; view.w *= f; view.h *= f;
+    svg.setAttribute("viewBox", `${view.x} ${view.y} ${view.w} ${view.h}`);
+  }, { passive:false });
+}
+init().catch(e => { $("err").textContent = "Could not load the graph: " + e; });
+</script>
+</body>
+</html>
