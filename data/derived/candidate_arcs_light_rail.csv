@@ -1,0 +1,70 @@
+mode,from_id,from_name,to_id,to_name,routes,n_trips,median_min,min_min,max_min
+light_rail,7625,Glen Burnie (Cromwell) (Northbound),7626,Ferndale (Northbound),11693,113,2.0,2.0,2.0
+light_rail,7626,Ferndale (Northbound),7630,Linthicum (Northbound),11693,113,3.0,3.0,3.0
+light_rail,7627,BWI Airport (Northbound),7628,BWI Business District (Northbound),11693,111,3.0,3.0,3.0
+light_rail,7628,BWI Business District (Northbound),7630,Linthicum (Northbound),11693,111,5.0,5.0,5.0
+light_rail,7630,Linthicum (Northbound),7631,North Linthicum (Northbound),11693,224,3.0,3.0,3.0
+light_rail,7631,North Linthicum (Northbound),7632,Nursery Road (Northbound),11693,224,2.0,2.0,2.0
+light_rail,7632,Nursery Road (Northbound),7634,Baltimore Highlands (Northbound),11693,224,2.0,2.0,2.0
+light_rail,7634,Baltimore Highlands (Northbound),7635,Patapsco (Northbound),11693,224,2.0,2.0,2.0
+light_rail,7635,Patapsco (Northbound),7637,Cherry Hill (Northbound),11693,224,2.0,2.0,2.0
+light_rail,7637,Cherry Hill (Northbound),7638,Westport (Northbound),11693,224,2.0,2.0,2.0
+light_rail,7638,Westport (Northbound),7639,Hamburg Street (Northbound),11693,224,3.0,3.0,3.0
+light_rail,7639,Hamburg Street (Northbound),7640,Camden Station / Camden Yards (Northbound),11693,224,2.0,2.0,2.0
+light_rail,7640,Camden Station / Camden Yards (Northbound),7641,Convention Center (Northbound),11693,332,2.0,2.0,2.0
+light_rail,7641,Convention Center (Northbound),7642,Baltimore Arena (University Center) (Northbound),11693,332,2.4,2.4,2.4
+light_rail,7642,Baltimore Arena (University Center) (Northbound),7643,Lexington Market (Northbound),11693,332,2.6,2.6,2.6
+light_rail,7643,Lexington Market (Northbound),7644,Mt. Vernon (Centre Street) (Northbound),11693,332,3.0,3.0,3.0
+light_rail,7644,Mt. Vernon (Centre Street) (Northbound),7645,Cultural Center / State Center (Northbound),11693,332,3.0,3.0,3.0
+light_rail,7645,Cultural Center / State Center (Northbound),7646,Mt. Royal / MICA (Northbound),11693,332,2.0,2.0,2.0
+light_rail,7646,Mt. Royal / MICA (Northbound),7647,Penn Station (Northbound),11693,95,1.0,1.0,1.0
+light_rail,7646,Mt. Royal / MICA (Northbound),7648,North Avenue (Northbound),11693,237,2.0,2.0,2.0
+light_rail,7648,North Avenue (Northbound),7649,MTA Light Rail Division,11693,212,1.0,1.0,1.0
+light_rail,7648,North Avenue (Northbound),7662,Hunt Valley (Northbound),11693,3,46.0,46.0,46.0
+light_rail,7649,MTA Light Rail Division,7650,Woodberry (Northbound),11693,212,3.0,3.0,3.0
+light_rail,7649,MTA Light Rail Division,7676,North Avenue (Southbound),11693,198,1.0,1.0,1.0
+light_rail,7650,Woodberry (Northbound),7651,Cold Spring Lane (Northbound),11693,212,2.0,2.0,2.0
+light_rail,7651,Cold Spring Lane (Northbound),7652,Mt. Washington (Northbound),11693,212,4.0,4.0,4.0
+light_rail,7652,Mt. Washington (Northbound),7654,Falls Road (Northbound),11693,212,1.0,1.0,1.0
+light_rail,7654,Falls Road (Northbound),7655,Lutherville (Northbound),11693,212,7.0,7.0,7.0
+light_rail,7655,Lutherville (Northbound),7656,Timonium (Northbound),11693,212,2.0,2.0,2.0
+light_rail,7656,Timonium (Northbound),7657,Fairgrounds (Northbound),11693,212,2.0,2.0,2.0
+light_rail,7657,Fairgrounds (Northbound),7658,Warren Road (Northbound),11693,194,5.0,5.0,5.0
+light_rail,7658,Warren Road (Northbound),7659,Gilroy Road (Northbound),11693,194,3.0,3.0,3.0
+light_rail,7659,Gilroy Road (Northbound),7660,McCormick Road (Northbound),11693,194,2.0,2.0,2.0
+light_rail,7660,McCormick Road (Northbound),7661,Pepper Road (Northbound),11693,194,3.0,3.0,3.0
+light_rail,7661,Pepper Road (Northbound),7662,Hunt Valley (Northbound),11693,194,2.0,2.0,2.0
+light_rail,7663,Hunt Valley (Southbound),7664,Pepper Road (Southbound),11693,197,2.0,2.0,2.0
+light_rail,7664,Pepper Road (Southbound),7665,McCormick Road (Southbound),11693,197,3.0,3.0,3.0
+light_rail,7665,McCormick Road (Southbound),7666,Gilroy Road (Southbound),11693,197,2.0,2.0,2.0
+light_rail,7666,Gilroy Road (Southbound),7667,Warren Road (Southbound),11693,197,2.0,2.0,2.0
+light_rail,7667,Warren Road (Southbound),7668,Fairgrounds (Southbound),11693,197,5.0,5.0,5.0
+light_rail,7668,Fairgrounds (Southbound),7669,Timonium (Southbound),11693,215,2.0,2.0,2.0
+light_rail,7669,Timonium (Southbound),7670,Lutherville (Southbound),11693,215,1.0,1.0,1.0
+light_rail,7670,Lutherville (Southbound),7671,Falls Road (Southbound),11693,215,7.0,7.0,7.0
+light_rail,7671,Falls Road (Southbound),7673,Mt. Washington (Southbound),11693,198,2.0,2.0,2.0
+light_rail,7673,Mt. Washington (Southbound),7674,Cold Spring Lane (Southbound),11693,198,4.0,4.0,4.0
+light_rail,7674,Cold Spring Lane (Southbound),7675,Woodberry (Southbound),11693,198,2.0,2.0,2.0
+light_rail,7675,Woodberry (Southbound),7649,MTA Light Rail Division,11693,198,3.0,3.0,3.0
+light_rail,7676,North Avenue (Southbound),7677,Penn Station (Southbound),11693,5,10.0,10.0,10.0
+light_rail,7676,North Avenue (Southbound),7678,Mt. Royal / MICA (Southbound),11693,229,2.0,2.0,2.0
+light_rail,7676,North Avenue (Southbound),7699,Glen Burnie (Cromwell) (Southbound),11693,3,50.0,50.0,50.0
+light_rail,7677,Penn Station (Southbound),7678,Mt. Royal / MICA (Southbound),11693,100,2.0,2.0,2.0
+light_rail,7678,Mt. Royal / MICA (Southbound),7679,Cultural Center / State Center (Southbound),11693,329,2.0,2.0,2.0
+light_rail,7679,Cultural Center / State Center (Southbound),7680,Mt. Vernon (Centre Street) (Southbound),11693,329,3.0,3.0,3.0
+light_rail,7680,Mt. Vernon (Centre Street) (Southbound),7681,Lexington Market (Southbound),11693,329,3.0,3.0,3.0
+light_rail,7681,Lexington Market (Southbound),7682,Baltimore Arena (University Center) (Southbound),11693,329,3.0,3.0,3.0
+light_rail,7682,Baltimore Arena (University Center) (Southbound),7683,Convention Center (Southbound),11693,329,2.0,2.0,2.0
+light_rail,7683,Convention Center (Southbound),7684,Camden Station / Camden Yards (Southbound),11693,329,2.0,2.0,2.0
+light_rail,7684,Camden Station / Camden Yards (Southbound),7685,Hamburg Street (Southbound),11693,221,2.0,2.0,2.0
+light_rail,7685,Hamburg Street (Southbound),7686,Westport (Southbound),11693,221,2.0,2.0,2.0
+light_rail,7686,Westport (Southbound),7687,Cherry Hill (Southbound),11693,221,2.0,2.0,2.0
+light_rail,7687,Cherry Hill (Southbound),7689,Patapsco (Southbound),11693,221,2.0,2.0,2.0
+light_rail,7689,Patapsco (Southbound),7690,Baltimore Highlands (Southbound),11693,221,2.0,2.0,2.0
+light_rail,7690,Baltimore Highlands (Southbound),7692,Nursery Road (Southbound),11693,221,3.0,3.0,3.0
+light_rail,7692,Nursery Road (Southbound),7693,North Linthicum (Southbound),11693,221,2.0,2.0,2.0
+light_rail,7693,North Linthicum (Southbound),7694,Linthicum (Southbound),11693,221,4.0,4.0,4.0
+light_rail,7694,Linthicum (Southbound),7696,BWI Business District (Southbound),11693,111,5.0,5.0,5.0
+light_rail,7694,Linthicum (Southbound),7698,Ferndale (Southbound),11693,110,4.0,4.0,4.0
+light_rail,7696,BWI Business District (Southbound),7697,BWI Airport (Southbound),11693,111,3.0,3.0,3.0
+light_rail,7698,Ferndale (Southbound),7699,Glen Burnie (Cromwell) (Southbound),11693,110,1.0,1.0,1.0
