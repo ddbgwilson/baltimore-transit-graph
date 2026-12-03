@@ -98,6 +98,14 @@ def test_case8_root_and_nonroot_articulation():
     assert alg.bridges_and_articulation(path) == ([("A", "B"), ("B", "C")], ["B"])
 
 
+# Case 9 (extra): two triangles A-B-C and C-D-E sharing vertex C. There are no bridges.
+# C is the only articulation point. Starting at A, C is a non-root vertex whose child D
+# has a back edge to C itself, so low[D] == tin[C]. The test must be >=, not >.
+def test_case9_two_triangles_sharing_a_vertex():
+    uadj = und("ABCDE", [("A", "B"), ("B", "C"), ("A", "C"), ("C", "D"), ("D", "E"), ("C", "E")])
+    assert alg.bridges_and_articulation(uadj) == ([], ["C"])
+
+
 # ---- extra unit tests -------------------------------------------------------------
 def test_direction_matters():
     wadj = {"A": [("B", 1)], "B": []}
