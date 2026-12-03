@@ -1,0 +1,5 @@
+name_a,name_b,reason,encountered_in_box
+North Avenue,Penn Station,10.0 min single-arc link vs 3.0 min via Mt. Royal / MICA; schedule artefact,True
+OWINGS MILLS METRO,REISTERSTOWN PLAZA METRO,20.0 min vs 8.6 min via intermediate stations; skips stations,False
+REISTERSTOWN PLAZA METRO,JOHNS HOPKINS METRO,28.0 min vs 16.0 min via intermediate stations; skips stations,False
+OWINGS MILLS METRO,JOHNS HOPKINS METRO,54.0 min vs 24.6 min via intermediate stations; skips stations,False
