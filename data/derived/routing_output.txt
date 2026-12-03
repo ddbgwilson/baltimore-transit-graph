@@ -1,0 +1,64 @@
+
+Q1 [A rail to rail across modes] L05 Hamburg Street -> M02 JOHNS HOPKINS METRO
+  why: A rail to rail across modes. The unconstrained route takes 15.7 min with 2 transfers. Capping transfers at 0/1/2 gives infeasible/16.7/15.7 min, and an 8 min boarding penalty changes boardings from 3 to 2.
+  unconstrained, P=0    15.66 min, 2 transfers (ride 15.66 + penalty 0.00), recomputed 15.66, match=True
+                       light_rail x3 > walk x1 > bus 154 x1 > walk x1 > metro x3
+  max 0 transfers      no route
+  max 1 transfer        16.73 min, 1 transfers (ride 16.73 + penalty 0.00), recomputed 16.73, match=True
+                       light_rail x4 > walk x1 > metro x3
+  max 2 transfers       15.66 min, 2 transfers (ride 15.66 + penalty 0.00), recomputed 15.66, match=True
+                       light_rail x3 > walk x1 > bus 154 x1 > walk x1 > metro x3
+  unconstrained, P=3    22.73 min, 1 transfers (ride 16.73 + penalty 6.00), recomputed 22.73, match=True
+                       light_rail x4 > walk x1 > metro x3
+  unconstrained, P=8    32.73 min, 1 transfers (ride 16.73 + penalty 16.00), recomputed 32.73, match=True
+                       light_rail x4 > walk x1 > metro x3
+  plain Dijkstra on the vertex graph: 15.66 min, agrees with the unconstrained P=0 route: True
+
+Q2 [B bus to rail] L09 North Avenue -> B029 CHARLES ST & LOMBARD ST
+  why: B bus to rail. The unconstrained route takes 28.3 min with 4 transfers. Capping transfers at 0/1/2 gives infeasible/30.0/30.0 min, and an 8 min boarding penalty changes boardings from 5 to 2.
+  unconstrained, P=0    28.30 min, 4 transfers (ride 28.30 + penalty 0.00), recomputed 28.30, match=True
+                       light_rail x2 > walk x1 > bus 54 x1 > walk x1 > metro x1 > walk x1 > bus 54 x14 > bus 154 x5
+  max 0 transfers      no route
+  max 1 transfer        29.99 min, 1 transfers (ride 29.99 + penalty 0.00), recomputed 29.99, match=True
+                       light_rail x2 > walk x1 > bus 54 x26
+  max 2 transfers       29.99 min, 1 transfers (ride 29.99 + penalty 0.00), recomputed 29.99, match=True
+                       light_rail x2 > walk x1 > bus 54 x26
+  unconstrained, P=3    35.99 min, 1 transfers (ride 29.99 + penalty 6.00), recomputed 35.99, match=True
+                       light_rail x2 > walk x1 > bus 54 x26
+  unconstrained, P=8    45.99 min, 1 transfers (ride 29.99 + penalty 16.00), recomputed 45.99, match=True
+                       light_rail x2 > walk x1 > bus 54 x26
+  plain Dijkstra on the vertex graph: 28.30 min, agrees with the unconstrained P=0 route: True
+
+Q3 [C bus to bus] B032 CHARLES ST & PENN STATION -> B029 CHARLES ST & LOMBARD ST
+  why: C bus to bus. The unconstrained route takes 28.5 min with 4 transfers. Capping transfers at 0/1/2 gives infeasible/30.1/30.1 min, and an 8 min boarding penalty changes boardings from 5 to 2.
+  unconstrained, P=0    28.45 min, 4 transfers (ride 28.45 + penalty 0.00), recomputed 28.45, match=True
+                       walk x1 > light_rail x2 > walk x1 > bus 54 x1 > walk x1 > metro x1 > walk x1 > bus 54 x14 > bus 154 x5
+  max 0 transfers      no route
+  max 1 transfer        30.14 min, 1 transfers (ride 30.14 + penalty 0.00), recomputed 30.14, match=True
+                       walk x1 > light_rail x2 > walk x1 > bus 54 x26
+  max 2 transfers       30.14 min, 1 transfers (ride 30.14 + penalty 0.00), recomputed 30.14, match=True
+                       walk x1 > light_rail x2 > walk x1 > bus 54 x26
+  unconstrained, P=3    36.14 min, 1 transfers (ride 30.14 + penalty 6.00), recomputed 36.14, match=True
+                       walk x1 > light_rail x2 > walk x1 > bus 54 x26
+  unconstrained, P=8    46.14 min, 1 transfers (ride 30.14 + penalty 16.00), recomputed 46.14, match=True
+                       walk x1 > light_rail x2 > walk x1 > bus 54 x26
+  plain Dijkstra on the vertex graph: 28.45 min, agrees with the unconstrained P=0 route: True
+
+Q4 [D directional asymmetry] B002 20TH ST & CURTAIN AVE -> L05 Hamburg Street
+  why: D directional asymmetry. Costs 22.9 min in this direction and unreachable in the reverse direction, so it tests the effect of one-way bus arcs.
+  unconstrained, P=0    22.87 min, 3 transfers (ride 22.87 + penalty 0.00), recomputed 22.87, match=True
+                       bus 54 x11 > bus 154 x6 > bus 54 x1 > walk x1 > light_rail x3
+  max 0 transfers      no route
+  max 1 transfer        22.87 min, 1 transfers (ride 22.87 + penalty 0.00), recomputed 22.87, match=True
+                       bus 54 x18 > walk x1 > light_rail x3
+  max 2 transfers       22.87 min, 1 transfers (ride 22.87 + penalty 0.00), recomputed 22.87, match=True
+                       bus 54 x18 > walk x1 > light_rail x3
+  unconstrained, P=3    28.87 min, 1 transfers (ride 22.87 + penalty 6.00), recomputed 28.87, match=True
+                       bus 54 x18 > walk x1 > light_rail x3
+  unconstrained, P=8    38.87 min, 1 transfers (ride 22.87 + penalty 16.00), recomputed 38.87, match=True
+                       bus 54 x18 > walk x1 > light_rail x3
+  plain Dijkstra on the vertex graph: 22.87 min, agrees with the unconstrained P=0 route: True
+
+QUESTIONS: 4  RESULT ROWS: 24
+ALL RECOMPUTED TOTALS MATCH: True
+PLAIN DIJKSTRA AGREES WITH UNCONSTRAINED P=0 ON EVERY QUESTION: True
