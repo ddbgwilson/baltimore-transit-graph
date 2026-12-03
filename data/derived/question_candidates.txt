@@ -1,0 +1,36 @@
+Anchors: 16 rail stations + 12 busiest bus stop areas
+Criteria: unconstrained route >= 5 min and >= 1 transfer; see the script docstring.
+
+== A rail to rail across modes: 95 eligible pairs, top 5 ==
+   L05 Hamburg Street -> M02 JOHNS HOPKINS METRO | 15.7 min, 2 transfers | K0/K1/K2: infeasible/16.7/15.7 | boardings 3 -> 2 at P=8
+   M02 JOHNS HOPKINS METRO -> L09 North Avenue | 15.2 min, 2 transfers | K0/K1/K2: infeasible/16.4/15.2 | boardings 3 -> 2 at P=8
+   L05 Hamburg Street -> M04 SHOT TOWER METRO | 13.8 min, 2 transfers | K0/K1/K2: infeasible/14.9/13.8 | boardings 3 -> 2 at P=8
+   L05 Hamburg Street -> M06 UPTON METRO | 13.8 min, 2 transfers | K0/K1/K2: infeasible/14.9/13.8 | boardings 3 -> 2 at P=8
+   L02 Camden Station -> M02 JOHNS HOPKINS METRO | 13.7 min, 2 transfers | K0/K1/K2: infeasible/14.7/13.7 | boardings 3 -> 2 at P=8
+
+== B bus to rail: 197 eligible pairs, top 5 ==
+   L09 North Avenue -> B029 CHARLES ST & LOMBARD ST | 28.3 min, 4 transfers | K0/K1/K2: infeasible/30.0/30.0 | boardings 5 -> 2 at P=8
+   L10 Penn Station -> B029 CHARLES ST & LOMBARD ST | 28.3 min, 4 transfers | K0/K1/K2: infeasible/30.0/30.0 | boardings 5 -> 2 at P=8
+   L07 Mt. Royal / MICA -> B029 CHARLES ST & LOMBARD ST | 26.3 min, 4 transfers | K0/K1/K2: infeasible/28.0/28.0 | boardings 5 -> 2 at P=8
+   B046 ENSOR ST & MONUMENT ST -> L04 Cultural Center / State Center | 17.6 min, 4 transfers | K0/K1/K2: 20.2/19.4/18.8 | boardings 5 -> 1 at P=8
+   B032 CHARLES ST & PENN STATION -> L05 Hamburg Street | 16.1 min, 4 transfers | K0/K1/K2: 19.1/19.1/17.8 | boardings 5 -> 1 at P=8
+
+== C bus to bus: 55 eligible pairs, top 5 ==
+   B032 CHARLES ST & PENN STATION -> B029 CHARLES ST & LOMBARD ST | 28.5 min, 4 transfers | K0/K1/K2: infeasible/30.1/30.1 | boardings 5 -> 2 at P=8
+   B002 20TH ST & CURTAIN AVE -> B058 EUTAW ST & SARATOGA ST | 18.0 min, 4 transfers | K0/K1/K2: 19.0/19.0/18.3 | boardings 5 -> 1 at P=8
+   B007 AISQUITH ST & FEDERAL ST -> B058 EUTAW ST & SARATOGA ST | 15.6 min, 4 transfers | K0/K1/K2: 16.6/16.6/15.9 | boardings 5 -> 1 at P=8
+   B009 AISQUITH ST & PRESTON ST -> B058 EUTAW ST & SARATOGA ST | 14.7 min, 4 transfers | K0/K1/K2: 15.6/15.6/14.9 | boardings 5 -> 1 at P=8
+   B046 ENSOR ST & MONUMENT ST -> B023 CENTRE ST & EUTAW ST | 13.6 min, 4 transfers | K0/K1/K2: 14.5/14.5/14.5 | boardings 5 -> 1 at P=8
+
+== D directional asymmetry: 142 eligible pairs, top 5 ==
+   B002 20TH ST & CURTAIN AVE -> L05 Hamburg Street | 22.9 min vs unreachable back
+   B002 20TH ST & CURTAIN AVE -> L02 Camden Station | 20.9 min vs unreachable back
+   B007 AISQUITH ST & FEDERAL ST -> L05 Hamburg Street | 20.5 min vs unreachable back
+   B002 20TH ST & CURTAIN AVE -> M02 JOHNS HOPKINS METRO | 19.8 min vs unreachable back
+   B009 AISQUITH ST & PRESTON ST -> L05 Hamburg Street | 19.5 min vs unreachable back
+
+Draft questions written: 4 (the assignment needs at least 4).
+   Q1: L05 Hamburg Street -> M02 JOHNS HOPKINS METRO  [A rail to rail across modes]
+   Q2: L09 North Avenue -> B029 CHARLES ST & LOMBARD ST  [B bus to rail]
+   Q3: B032 CHARLES ST & PENN STATION -> B029 CHARLES ST & LOMBARD ST  [C bus to bus]
+   Q4: B002 20TH ST & CURTAIN AVE -> L05 Hamburg Street  [D directional asymmetry]
