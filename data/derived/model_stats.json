@@ -1,0 +1,46 @@
+{
+  "arc_rows": 196,
+  "arc_rows_by_mode": {
+    "bus": 134,
+    "light_rail": 18,
+    "metro": 10,
+    "walk": 34
+  },
+  "degree_1_vertices": 8,
+  "degree_max": 6,
+  "degree_mean": 2.48,
+  "degree_min": 1,
+  "density_directed": 0.01596,
+  "density_undirected": 0.025051,
+  "distinct_ordered_pairs": 158,
+  "independent_cycles_E_minus_V_plus_C": 25,
+  "isolated_vertices": 0,
+  "one_way_arc_rows_by_mode": {
+    "bus": 127,
+    "light_rail": 0,
+    "metro": 0,
+    "walk": 0
+  },
+  "physical_connections_by_mode": {
+    "bus": 93,
+    "light_rail": 9,
+    "metro": 5,
+    "walk": 17
+  },
+  "physical_connections_total": 124,
+  "physical_connections_transport": 107,
+  "physical_connections_walk_only": 17,
+  "reciprocal_pairs": 34,
+  "storage_list_entries_all_arcs": 196,
+  "storage_list_entries_distinct_pairs": 158,
+  "storage_matrix_cells_weights": 10000,
+  "storage_matrix_cells_weights_and_counts": 20000,
+  "storage_matrix_to_list_ratio": 51.0,
+  "storage_projection_list_entries": 248,
+  "vertices": 100,
+  "weak_component_sizes": [
+    100
+  ],
+  "weak_components": 1,
+  "zero_weight_arcs": 1
+}
