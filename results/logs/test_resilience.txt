@@ -1,0 +1,7 @@
+PASS test_baseline
+PASS test_bridge_closure
+PASS test_choice_rules_pick_expected_targets
+PASS test_critical_vertex_splits
+PASS test_direction_closure_keeps_reverse
+PASS test_slowdown_and_mode_closure
+6/6 tests passed

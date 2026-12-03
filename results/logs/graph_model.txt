@@ -1,0 +1,12 @@
+VERTICES: 100
+ARC ROWS: 196  by mode: {'bus': 134, 'light_rail': 18, 'metro': 10, 'walk': 34}
+DISTINCT ORDERED PAIRS (simple directed arcs): 158
+PHYSICAL CONNECTIONS: total=124  transport=107  walk-only=17
+PHYSICAL CONNECTIONS BY MODE: {'bus': 93, 'light_rail': 9, 'metro': 5, 'walk': 17}
+RECIPROCAL PAIRS: 34  ONE-WAY ARC ROWS: {'bus': 127, 'light_rail': 0, 'metro': 0, 'walk': 0}
+ZERO-WEIGHT ARCS: 1
+DENSITY: directed=0.01596  undirected=0.025051
+WEAK COMPONENTS: 1  sizes=[100]  independent cycles=25
+DEGREE (undirected, distinct neighbours): min=1 max=6 mean=2.48  degree-1 vertices=8  isolated=0
+STORAGE: matrix cells=10000 (x2 with counts)  list entries=196  matrix/list ratio=51.0
+Wrote adjacency_list.csv, two matrix CSVs and model_stats.json to data\derived

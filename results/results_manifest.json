@@ -1,0 +1,1429 @@
+{
+  "schema_version": 1,
+  "project": "baltimore-transit-graph",
+  "repository": "https://github.com/ddbgwilson/baltimore-transit-graph",
+  "generated_utc": "2026-12-03T20:48:46Z",
+  "python": "3.15.2",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "git_commit": "ee7295ec57c47e49c0ce7294679f9dd9ad68126a",
+  "all_steps_ok": true,
+  "missing_outputs": [],
+  "tests_total": 50,
+  "tests_passed": 50,
+  "inputs": [
+    {
+      "path": "data/vertices.csv",
+      "bytes": 20598,
+      "sha256_lf": "169ceecc50102377e7037074481eae61399ce2a8d8f129651e78fbe2a226e546"
+    },
+    {
+      "path": "data/edges.csv",
+      "bytes": 50034,
+      "sha256_lf": "2eba40ecb4f9684865db5261d84cb51d0392e6203c00ae2f081fe1a8b9927eb5"
+    },
+    {
+      "path": "data/excluded_links.csv",
+      "bytes": 486,
+      "sha256_lf": "e30801cdb9aad5088d4e3caabb7877a17acae5c556d5c9e3788236f90dd595fa"
+    },
+    {
+      "path": "data/questions.csv",
+      "bytes": 933,
+      "sha256_lf": "6c8f62d70282f6c61b7f5d3442a1f3651393c5ca18e85d903b5f0d29d3a5def1"
+    },
+    {
+      "path": "data/source_log.csv",
+      "bytes": 485,
+      "sha256_lf": "d4424ebe2b625252f55d63c308457319754c75acb148d233e55eca7acd1de9a2"
+    },
+    {
+      "path": "data/raw/mdotmta_gtfs_lightrail.zip",
+      "bytes": 834082,
+      "sha256_lf": "dbc228e775247b5563cef8625918e534eac2ab916e9665f8ac4220f886f66483"
+    },
+    {
+      "path": "data/raw/mdotmta_gtfs_localbus.zip",
+      "bytes": 6245627,
+      "sha256_lf": "4c1b38095972c02b267eefde2049667c76466d7440d9edb224f550f528ea0f81"
+    },
+    {
+      "path": "data/raw/mdotmta_gtfs_metro.zip",
+      "bytes": 56255,
+      "sha256_lf": "2b460ffab52a6a5e8a185094a7eac877740e23495507c8c0034cbf9b0ba3b4fb"
+    }
+  ],
+  "steps": [
+    {
+      "id": "graph_model",
+      "command": "python src/graph/model.py",
+      "exit_code": 0,
+      "seconds": 0.42,
+      "log": "results/logs/graph_model.txt"
+    },
+    {
+      "id": "algorithms_on_real_data",
+      "command": "python src/algorithms/run_on_real_data.py",
+      "exit_code": 0,
+      "seconds": 0.2,
+      "log": "results/logs/algorithms_on_real_data.txt"
+    },
+    {
+      "id": "routing_questions",
+      "command": "python src/analysis/run_routing_questions.py",
+      "exit_code": 0,
+      "seconds": 0.19,
+      "log": "results/logs/routing_questions.txt"
+    },
+    {
+      "id": "resilience",
+      "command": "python src/analysis/resilience.py",
+      "exit_code": 0,
+      "seconds": 4.25,
+      "log": "results/logs/resilience.txt"
+    },
+    {
+      "id": "uncertainty",
+      "command": "python src/analysis/uncertainty.py",
+      "exit_code": 0,
+      "seconds": 0.2,
+      "log": "results/logs/uncertainty.txt"
+    },
+    {
+      "id": "test_edge_cases",
+      "command": "python tests/test_edge_cases.py",
+      "exit_code": 0,
+      "seconds": 0.1,
+      "log": "results/logs/test_edge_cases.txt",
+      "tests_passed": 13,
+      "tests_total": 13
+    },
+    {
+      "id": "test_random_oracle",
+      "command": "python tests/test_random_oracle.py",
+      "exit_code": 0,
+      "seconds": 0.25,
+      "log": "results/logs/test_random_oracle.txt",
+      "tests_passed": 14,
+      "tests_total": 14
+    },
+    {
+      "id": "test_constrained_routing",
+      "command": "python tests/test_constrained_routing.py",
+      "exit_code": 0,
+      "seconds": 1.1,
+      "log": "results/logs/test_constrained_routing.txt",
+      "tests_passed": 14,
+      "tests_total": 14
+    },
+    {
+      "id": "test_resilience",
+      "command": "python tests/test_resilience.py",
+      "exit_code": 0,
+      "seconds": 0.11,
+      "log": "results/logs/test_resilience.txt",
+      "tests_passed": 6,
+      "tests_total": 6
+    },
+    {
+      "id": "test_uncertainty",
+      "command": "python tests/test_uncertainty.py",
+      "exit_code": 0,
+      "seconds": 0.1,
+      "log": "results/logs/test_uncertainty.txt",
+      "tests_passed": 3,
+      "tests_total": 3
+    }
+  ],
+  "outputs": [
+    {
+      "path": "data/derived/adjacency_list.csv",
+      "bytes": 11856,
+      "sha256_lf": "46bb2bfdfd741d87423427cae8bcf5cf7c6ae794183b9acb7176bd11bbafd517"
+    },
+    {
+      "path": "data/derived/adjacency_matrix_min_weight.csv",
+      "bytes": 41189,
+      "sha256_lf": "d2b78814fc03b199e29ee34c79b7e7c36083ea217bfa7b9338fa521450dc605a"
+    },
+    {
+      "path": "data/derived/adjacency_matrix_arc_count.csv",
+      "bytes": 21070,
+      "sha256_lf": "387ae662e20b9d741a0e94e1b2364f845ac042215ef6860496705ce2e313b651"
+    },
+    {
+      "path": "data/derived/model_stats.json",
+      "bytes": 1147,
+      "sha256_lf": "d0bfc8441499489849aee40374484a027f8567cc3723da8a4d57094ce02389fd"
+    },
+    {
+      "path": "data/derived/bridges_articulation.csv",
+      "bytes": 3511,
+      "sha256_lf": "253ebba94680f21fe8e5b0bb8804ec5be96db20682f76086a369a4dfc3560748"
+    },
+    {
+      "path": "data/derived/routing_results.csv",
+      "bytes": 4744,
+      "sha256_lf": "17c1d84ac129eee8c22a868261e30b32b205266f89fc4c9c6ac5298d04571d18"
+    },
+    {
+      "path": "data/derived/resilience_results.csv",
+      "bytes": 1080,
+      "sha256_lf": "f01365a17567146f1b1f16ba1c3fcfa5e1187254c48625651548a91881393878"
+    },
+    {
+      "path": "data/derived/resilience_output.txt",
+      "bytes": 1877,
+      "sha256_lf": "1b9acbffbb7eaaaba42446dad91b7e50871598708909da40cf6580db59444b89"
+    },
+    {
+      "path": "data/derived/uncertainty_results.csv",
+      "bytes": 768,
+      "sha256_lf": "3d9b623809fb38441ac7570b68f495ce999c7321d6428034a9fdbb0635af6986"
+    },
+    {
+      "path": "data/derived/uncertainty_output.txt",
+      "bytes": 1886,
+      "sha256_lf": "1b7b7fea1a76c28e2013aaf29cf522587a4ed3173b0f29c43bdd691ec255e9cc"
+    }
+  ],
+  "results": {
+    "graph_model_stats": {
+      "arc_rows": 196,
+      "arc_rows_by_mode": {
+        "bus": 134,
+        "light_rail": 18,
+        "metro": 10,
+        "walk": 34
+      },
+      "degree_1_vertices": 8,
+      "degree_max": 6,
+      "degree_mean": 2.48,
+      "degree_min": 1,
+      "density_directed": 0.01596,
+      "density_undirected": 0.025051,
+      "distinct_ordered_pairs": 158,
+      "independent_cycles_E_minus_V_plus_C": 25,
+      "isolated_vertices": 0,
+      "one_way_arc_rows_by_mode": {
+        "bus": 127,
+        "light_rail": 0,
+        "metro": 0,
+        "walk": 0
+      },
+      "physical_connections_by_mode": {
+        "bus": 93,
+        "light_rail": 9,
+        "metro": 5,
+        "walk": 17
+      },
+      "physical_connections_total": 124,
+      "physical_connections_transport": 107,
+      "physical_connections_walk_only": 17,
+      "reciprocal_pairs": 34,
+      "storage_list_entries_all_arcs": 196,
+      "storage_list_entries_distinct_pairs": 158,
+      "storage_matrix_cells_weights": 10000,
+      "storage_matrix_cells_weights_and_counts": 20000,
+      "storage_matrix_to_list_ratio": 51.0,
+      "storage_projection_list_entries": 248,
+      "vertices": 100,
+      "weak_component_sizes": [
+        100
+      ],
+      "weak_components": 1,
+      "zero_weight_arcs": 1
+    },
+    "routing": [
+      {
+        "question_id": "Q1",
+        "scenario": "unconstrained, P=0",
+        "max_transfers": "",
+        "boarding_penalty": "0.0",
+        "cost_min": "15.66",
+        "boardings": "3",
+        "transfers": "2",
+        "ride_minutes": "15.66",
+        "penalty_minutes": "0.0",
+        "recomputed_total": "15.66",
+        "recomputed_boardings": "3",
+        "match": "True",
+        "path_ids": "L05 L02 L03 L01 B056 B050 M03 M01 M04 M02",
+        "summary": "light_rail x3 > walk x1 > bus 154 x1 > walk x1 > metro x3"
+      },
+      {
+        "question_id": "Q1",
+        "scenario": "max 0 transfers",
+        "max_transfers": "0",
+        "boarding_penalty": "0.0",
+        "cost_min": "",
+        "boardings": "",
+        "transfers": "",
+        "ride_minutes": "",
+        "penalty_minutes": "",
+        "recomputed_total": "",
+        "recomputed_boardings": "",
+        "match": "",
+        "path_ids": "",
+        "summary": "no route"
+      },
+      {
+        "question_id": "Q1",
+        "scenario": "max 1 transfer",
+        "max_transfers": "1",
+        "boarding_penalty": "0.0",
+        "cost_min": "16.73",
+        "boardings": "2",
+        "transfers": "1",
+        "ride_minutes": "16.73",
+        "penalty_minutes": "0.0",
+        "recomputed_total": "16.73",
+        "recomputed_boardings": "2",
+        "match": "True",
+        "path_ids": "L05 L02 L03 L01 L06 M03 M01 M04 M02",
+        "summary": "light_rail x4 > walk x1 > metro x3"
+      },
+      {
+        "question_id": "Q1",
+        "scenario": "max 2 transfers",
+        "max_transfers": "2",
+        "boarding_penalty": "0.0",
+        "cost_min": "15.66",
+        "boardings": "3",
+        "transfers": "2",
+        "ride_minutes": "15.66",
+        "penalty_minutes": "0.0",
+        "recomputed_total": "15.66",
+        "recomputed_boardings": "3",
+        "match": "True",
+        "path_ids": "L05 L02 L03 L01 B056 B050 M03 M01 M04 M02",
+        "summary": "light_rail x3 > walk x1 > bus 154 x1 > walk x1 > metro x3"
+      },
+      {
+        "question_id": "Q1",
+        "scenario": "unconstrained, P=3",
+        "max_transfers": "",
+        "boarding_penalty": "3.0",
+        "cost_min": "22.73",
+        "boardings": "2",
+        "transfers": "1",
+        "ride_minutes": "16.73",
+        "penalty_minutes": "6.0",
+        "recomputed_total": "22.73",
+        "recomputed_boardings": "2",
+        "match": "True",
+        "path_ids": "L05 L02 L03 L01 L06 M03 M01 M04 M02",
+        "summary": "light_rail x4 > walk x1 > metro x3"
+      },
+      {
+        "question_id": "Q1",
+        "scenario": "unconstrained, P=8",
+        "max_transfers": "",
+        "boarding_penalty": "8.0",
+        "cost_min": "32.73",
+        "boardings": "2",
+        "transfers": "1",
+        "ride_minutes": "16.73",
+        "penalty_minutes": "16.0",
+        "recomputed_total": "32.73",
+        "recomputed_boardings": "2",
+        "match": "True",
+        "path_ids": "L05 L02 L03 L01 L06 M03 M01 M04 M02",
+        "summary": "light_rail x4 > walk x1 > metro x3"
+      },
+      {
+        "question_id": "Q2",
+        "scenario": "unconstrained, P=0",
+        "max_transfers": "",
+        "boarding_penalty": "0.0",
+        "cost_min": "28.3",
+        "boardings": "5",
+        "transfers": "4",
+        "ride_minutes": "28.3",
+        "penalty_minutes": "0.0",
+        "recomputed_total": "28.3",
+        "recomputed_boardings": "5",
+        "match": "True",
+        "path_ids": "L09 L07 L04 B076 B055 M05 M03 B047 B057 B075 B083 B079 B065 B061 B064 B059 B044 B046 B038 B070 B071 B066 B062 B084 B016 B078 B029",
+        "summary": "light_rail x2 > walk x1 > bus 54 x1 > walk x1 > metro x1 > walk x1 > bus 54 x14 > bus 154 x5"
+      },
+      {
+        "question_id": "Q2",
+        "scenario": "max 0 transfers",
+        "max_transfers": "0",
+        "boarding_penalty": "0.0",
+        "cost_min": "",
+        "boardings": "",
+        "transfers": "",
+        "ride_minutes": "",
+        "penalty_minutes": "",
+        "recomputed_total": "",
+        "recomputed_boardings": "",
+        "match": "",
+        "path_ids": "",
+        "summary": "no route"
+      },
+      {
+        "question_id": "Q2",
+        "scenario": "max 1 transfer",
+        "max_transfers": "1",
+        "boarding_penalty": "0.0",
+        "cost_min": "29.99",
+        "boardings": "2",
+        "transfers": "1",
+        "ride_minutes": "29.99",
+        "penalty_minutes": "0.0",
+        "recomputed_total": "29.99",
+        "recomputed_boardings": "2",
+        "match": "True",
+        "path_ids": "L09 L07 L04 B076 B055 B051 B040 B049 B054 B058 B047 B057 B075 B083 B079 B065 B061 B064 B059 B044 B046 B038 B070 B071 B066 B062 B084 B016 B078 B029",
+        "summary": "light_rail x2 > walk x1 > bus 54 x26"
+      },
+      {
+        "question_id": "Q2",
+        "scenario": "max 2 transfers",
+        "max_transfers": "2",
+        "boarding_penalty": "0.0",
+        "cost_min": "29.99",
+        "boardings": "2",
+        "transfers": "1",
+        "ride_minutes": "29.99",
+        "penalty_minutes": "0.0",
+        "recomputed_total": "29.99",
+        "recomputed_boardings": "2",
+        "match": "True",
+        "path_ids": "L09 L07 L04 B076 B055 B051 B040 B049 B054 B058 B047 B057 B075 B083 B079 B065 B061 B064 B059 B044 B046 B038 B070 B071 B066 B062 B084 B016 B078 B029",
+        "summary": "light_rail x2 > walk x1 > bus 54 x26"
+      },
+      {
+        "question_id": "Q2",
+        "scenario": "unconstrained, P=3",
+        "max_transfers": "",
+        "boarding_penalty": "3.0",
+        "cost_min": "35.99",
+        "boardings": "2",
+        "transfers": "1",
+        "ride_minutes": "29.99",
+        "penalty_minutes": "6.0",
+        "recomputed_total": "35.99",
+        "recomputed_boardings": "2",
+        "match": "True",
+        "path_ids": "L09 L07 L04 B076 B055 B051 B040 B049 B054 B058 B047 B057 B075 B083 B079 B065 B061 B064 B059 B044 B046 B038 B070 B071 B066 B062 B084 B016 B078 B029",
+        "summary": "light_rail x2 > walk x1 > bus 54 x26"
+      },
+      {
+        "question_id": "Q2",
+        "scenario": "unconstrained, P=8",
+        "max_transfers": "",
+        "boarding_penalty": "8.0",
+        "cost_min": "45.99",
+        "boardings": "2",
+        "transfers": "1",
+        "ride_minutes": "29.99",
+        "penalty_minutes": "16.0",
+        "recomputed_total": "45.99",
+        "recomputed_boardings": "2",
+        "match": "True",
+        "path_ids": "L09 L07 L04 B076 B055 B051 B040 B049 B054 B058 B047 B057 B075 B083 B079 B065 B061 B064 B059 B044 B046 B038 B070 B071 B066 B062 B084 B016 B078 B029",
+        "summary": "light_rail x2 > walk x1 > bus 54 x26"
+      },
+      {
+        "question_id": "Q3",
+        "scenario": "unconstrained, P=0",
+        "max_transfers": "",
+        "boarding_penalty": "0.0",
+        "cost_min": "28.45",
+        "boardings": "5",
+        "transfers": "4",
+        "ride_minutes": "28.45",
+        "penalty_minutes": "0.0",
+        "recomputed_total": "28.45",
+        "recomputed_boardings": "5",
+        "match": "True",
+        "path_ids": "B032 L10 L07 L04 B076 B055 M05 M03 B047 B057 B075 B083 B079 B065 B061 B064 B059 B044 B046 B038 B070 B071 B066 B062 B084 B016 B078 B029",
+        "summary": "walk x1 > light_rail x2 > walk x1 > bus 54 x1 > walk x1 > metro x1 > walk x1 > bus 54 x14 > bus 154 x5"
+      },
+      {
+        "question_id": "Q3",
+        "scenario": "max 0 transfers",
+        "max_transfers": "0",
+        "boarding_penalty": "0.0",
+        "cost_min": "",
+        "boardings": "",
+        "transfers": "",
+        "ride_minutes": "",
+        "penalty_minutes": "",
+        "recomputed_total": "",
+        "recomputed_boardings": "",
+        "match": "",
+        "path_ids": "",
+        "summary": "no route"
+      },
+      {
+        "question_id": "Q3",
+        "scenario": "max 1 transfer",
+        "max_transfers": "1",
+        "boarding_penalty": "0.0",
+        "cost_min": "30.14",
+        "boardings": "2",
+        "transfers": "1",
+        "ride_minutes": "30.14",
+        "penalty_minutes": "0.0",
+        "recomputed_total": "30.14",
+        "recomputed_boardings": "2",
+        "match": "True",
+        "path_ids": "B032 L10 L07 L04 B076 B055 B051 B040 B049 B054 B058 B047 B057 B075 B083 B079 B065 B061 B064 B059 B044 B046 B038 B070 B071 B066 B062 B084 B016 B078 B029",
+        "summary": "walk x1 > light_rail x2 > walk x1 > bus 54 x26"
+      },
+      {
+        "question_id": "Q3",
+        "scenario": "max 2 transfers",
+        "max_transfers": "2",
+        "boarding_penalty": "0.0",
+        "cost_min": "30.14",
+        "boardings": "2",
+        "transfers": "1",
+        "ride_minutes": "30.14",
+        "penalty_minutes": "0.0",
+        "recomputed_total": "30.14",
+        "recomputed_boardings": "2",
+        "match": "True",
+        "path_ids": "B032 L10 L07 L04 B076 B055 B051 B040 B049 B054 B058 B047 B057 B075 B083 B079 B065 B061 B064 B059 B044 B046 B038 B070 B071 B066 B062 B084 B016 B078 B029",
+        "summary": "walk x1 > light_rail x2 > walk x1 > bus 54 x26"
+      },
+      {
+        "question_id": "Q3",
+        "scenario": "unconstrained, P=3",
+        "max_transfers": "",
+        "boarding_penalty": "3.0",
+        "cost_min": "36.14",
+        "boardings": "2",
+        "transfers": "1",
+        "ride_minutes": "30.14",
+        "penalty_minutes": "6.0",
+        "recomputed_total": "36.14",
+        "recomputed_boardings": "2",
+        "match": "True",
+        "path_ids": "B032 L10 L07 L04 B076 B055 B051 B040 B049 B054 B058 B047 B057 B075 B083 B079 B065 B061 B064 B059 B044 B046 B038 B070 B071 B066 B062 B084 B016 B078 B029",
+        "summary": "walk x1 > light_rail x2 > walk x1 > bus 54 x26"
+      },
+      {
+        "question_id": "Q3",
+        "scenario": "unconstrained, P=8",
+        "max_transfers": "",
+        "boarding_penalty": "8.0",
+        "cost_min": "46.14",
+        "boardings": "2",
+        "transfers": "1",
+        "ride_minutes": "30.14",
+        "penalty_minutes": "16.0",
+        "recomputed_total": "46.14",
+        "recomputed_boardings": "2",
+        "match": "True",
+        "path_ids": "B032 L10 L07 L04 B076 B055 B051 B040 B049 B054 B058 B047 B057 B075 B083 B079 B065 B061 B064 B059 B044 B046 B038 B070 B071 B066 B062 B084 B016 B078 B029",
+        "summary": "walk x1 > light_rail x2 > walk x1 > bus 54 x26"
+      },
+      {
+        "question_id": "Q4",
+        "scenario": "unconstrained, P=0",
+        "max_transfers": "",
+        "boarding_penalty": "0.0",
+        "cost_min": "22.87",
+        "boardings": "4",
+        "transfers": "3",
+        "ride_minutes": "22.87",
+        "penalty_minutes": "0.0",
+        "recomputed_total": "22.87",
+        "recomputed_boardings": "4",
+        "match": "True",
+        "path_ids": "B002 B008 B007 B009 B006 B043 B045 B046 B038 B070 B071 B066 B062 B084 B016 B078 B029 B072 B074 L01 L03 L02 L05",
+        "summary": "bus 54 x11 > bus 154 x6 > bus 54 x1 > walk x1 > light_rail x3"
+      },
+      {
+        "question_id": "Q4",
+        "scenario": "max 0 transfers",
+        "max_transfers": "0",
+        "boarding_penalty": "0.0",
+        "cost_min": "",
+        "boardings": "",
+        "transfers": "",
+        "ride_minutes": "",
+        "penalty_minutes": "",
+        "recomputed_total": "",
+        "recomputed_boardings": "",
+        "match": "",
+        "path_ids": "",
+        "summary": "no route"
+      },
+      {
+        "question_id": "Q4",
+        "scenario": "max 1 transfer",
+        "max_transfers": "1",
+        "boarding_penalty": "0.0",
+        "cost_min": "22.87",
+        "boardings": "2",
+        "transfers": "1",
+        "ride_minutes": "22.87",
+        "penalty_minutes": "0.0",
+        "recomputed_total": "22.87",
+        "recomputed_boardings": "2",
+        "match": "True",
+        "path_ids": "B002 B008 B007 B009 B006 B043 B045 B046 B038 B070 B071 B066 B062 B084 B016 B078 B029 B072 B074 L01 L03 L02 L05",
+        "summary": "bus 54 x18 > walk x1 > light_rail x3"
+      },
+      {
+        "question_id": "Q4",
+        "scenario": "max 2 transfers",
+        "max_transfers": "2",
+        "boarding_penalty": "0.0",
+        "cost_min": "22.87",
+        "boardings": "2",
+        "transfers": "1",
+        "ride_minutes": "22.87",
+        "penalty_minutes": "0.0",
+        "recomputed_total": "22.87",
+        "recomputed_boardings": "2",
+        "match": "True",
+        "path_ids": "B002 B008 B007 B009 B006 B043 B045 B046 B038 B070 B071 B066 B062 B084 B016 B078 B029 B072 B074 L01 L03 L02 L05",
+        "summary": "bus 54 x18 > walk x1 > light_rail x3"
+      },
+      {
+        "question_id": "Q4",
+        "scenario": "unconstrained, P=3",
+        "max_transfers": "",
+        "boarding_penalty": "3.0",
+        "cost_min": "28.87",
+        "boardings": "2",
+        "transfers": "1",
+        "ride_minutes": "22.87",
+        "penalty_minutes": "6.0",
+        "recomputed_total": "28.87",
+        "recomputed_boardings": "2",
+        "match": "True",
+        "path_ids": "B002 B008 B007 B009 B006 B043 B045 B046 B038 B070 B071 B066 B062 B084 B016 B078 B029 B072 B074 L01 L03 L02 L05",
+        "summary": "bus 54 x18 > walk x1 > light_rail x3"
+      },
+      {
+        "question_id": "Q4",
+        "scenario": "unconstrained, P=8",
+        "max_transfers": "",
+        "boarding_penalty": "8.0",
+        "cost_min": "38.87",
+        "boardings": "2",
+        "transfers": "1",
+        "ride_minutes": "22.87",
+        "penalty_minutes": "16.0",
+        "recomputed_total": "38.87",
+        "recomputed_boardings": "2",
+        "match": "True",
+        "path_ids": "B002 B008 B007 B009 B006 B043 B045 B046 B038 B070 B071 B066 B062 B084 B016 B078 B029 B072 B074 L01 L03 L02 L05",
+        "summary": "bus 54 x18 > walk x1 > light_rail x3"
+      }
+    ],
+    "resilience": [
+      {
+        "id": "1",
+        "intervention": "non-critical vertex closure",
+        "target": "B055 (most neighbours, not an articulation point)",
+        "components": "1",
+        "largest_component": "99",
+        "pairs_lost": "266",
+        "mean_cost_before": "19.516",
+        "mean_cost_after": "19.852",
+        "mean_change_min": "0.336",
+        "Q1_cost": "22.73",
+        "Q2_cost": "37.12",
+        "Q3_cost": "37.27",
+        "Q4_cost": "28.87",
+        "flag": ""
+      },
+      {
+        "id": "2",
+        "intervention": "critical vertex closure",
+        "target": "B029 (articulation point cutting off most vertices)",
+        "components": "2",
+        "largest_component": "82",
+        "pairs_lost": "2597",
+        "mean_cost_before": "16.549",
+        "mean_cost_after": "16.889",
+        "mean_change_min": "0.34",
+        "Q1_cost": "22.73",
+        "Q2_cost": "unreachable",
+        "Q3_cost": "unreachable",
+        "Q4_cost": "33.85",
+        "flag": ""
+      },
+      {
+        "id": "3",
+        "intervention": "critical connection closure",
+        "target": "B029 - B034 (bridge cutting off most vertices)",
+        "components": "2",
+        "largest_component": "83",
+        "pairs_lost": "1292",
+        "mean_cost_before": "17.619",
+        "mean_cost_after": "17.619",
+        "mean_change_min": "0.0",
+        "Q1_cost": "22.73",
+        "Q2_cost": "35.99",
+        "Q3_cost": "36.14",
+        "Q4_cost": "28.87",
+        "flag": ""
+      },
+      {
+        "id": "4",
+        "intervention": "non-critical connection closure",
+        "target": "['B016', 'B078'] (used by 3 question routes, not a bridge)",
+        "components": "1",
+        "largest_component": "100",
+        "pairs_lost": "1410",
+        "mean_cost_before": "18.766",
+        "mean_cost_after": "19.023",
+        "mean_change_min": "0.258",
+        "Q1_cost": "22.73",
+        "Q2_cost": "unreachable",
+        "Q3_cost": "unreachable",
+        "Q4_cost": "33.85",
+        "flag": ""
+      },
+      {
+        "id": "5",
+        "intervention": "direction-specific closure",
+        "target": "B054 -> B058 only (reverse stays open)",
+        "components": "1",
+        "largest_component": "100",
+        "pairs_lost": "0",
+        "mean_cost_before": "19.35",
+        "mean_cost_after": "19.897",
+        "mean_change_min": "0.548",
+        "Q1_cost": "22.73",
+        "Q2_cost": "38.44",
+        "Q3_cost": "38.59",
+        "Q4_cost": "28.87",
+        "flag": ""
+      },
+      {
+        "id": "6",
+        "intervention": "weight increase x3",
+        "target": "['B016', 'B078'] (most used connection)",
+        "components": "1",
+        "largest_component": "100",
+        "pairs_lost": "0",
+        "mean_cost_before": "19.35",
+        "mean_cost_after": "19.668",
+        "mean_change_min": "0.318",
+        "Q1_cost": "22.73",
+        "Q2_cost": "37.39",
+        "Q3_cost": "37.54",
+        "Q4_cost": "30.27",
+        "flag": ""
+      },
+      {
+        "id": "7",
+        "intervention": "mode closure",
+        "target": "all Metro arcs",
+        "components": "4",
+        "largest_component": "97",
+        "pairs_lost": "489",
+        "mean_cost_before": "19.431",
+        "mean_cost_after": "20.921",
+        "mean_change_min": "1.49",
+        "Q1_cost": "unreachable",
+        "Q2_cost": "35.99",
+        "Q3_cost": "36.14",
+        "Q4_cost": "28.87",
+        "flag": "possible boundary artefact"
+      }
+    ],
+    "uncertainty": [
+      {
+        "sweep": "A",
+        "setting": "P=0",
+        "question": "Q1",
+        "cost_min": "15.66",
+        "boardings": "3",
+        "route_changed_vs_reference": "True",
+        "change_vs_reference": "-7.07"
+      },
+      {
+        "sweep": "A",
+        "setting": "P=0",
+        "question": "Q2",
+        "cost_min": "28.3",
+        "boardings": "5",
+        "route_changed_vs_reference": "True",
+        "change_vs_reference": "-7.69"
+      },
+      {
+        "sweep": "A",
+        "setting": "P=0",
+        "question": "Q3",
+        "cost_min": "28.45",
+        "boardings": "5",
+        "route_changed_vs_reference": "True",
+        "change_vs_reference": "-7.69"
+      },
+      {
+        "sweep": "A",
+        "setting": "P=0",
+        "question": "Q4",
+        "cost_min": "22.87",
+        "boardings": "4",
+        "route_changed_vs_reference": "False",
+        "change_vs_reference": "-6.0"
+      },
+      {
+        "sweep": "A",
+        "setting": "P=3",
+        "question": "Q1",
+        "cost_min": "22.73",
+        "boardings": "2",
+        "route_changed_vs_reference": "False",
+        "change_vs_reference": "0.0"
+      },
+      {
+        "sweep": "A",
+        "setting": "P=3",
+        "question": "Q2",
+        "cost_min": "35.99",
+        "boardings": "2",
+        "route_changed_vs_reference": "False",
+        "change_vs_reference": "0.0"
+      },
+      {
+        "sweep": "A",
+        "setting": "P=3",
+        "question": "Q3",
+        "cost_min": "36.14",
+        "boardings": "2",
+        "route_changed_vs_reference": "False",
+        "change_vs_reference": "0.0"
+      },
+      {
+        "sweep": "A",
+        "setting": "P=3",
+        "question": "Q4",
+        "cost_min": "28.87",
+        "boardings": "2",
+        "route_changed_vs_reference": "False",
+        "change_vs_reference": "0.0"
+      },
+      {
+        "sweep": "A",
+        "setting": "P=8",
+        "question": "Q1",
+        "cost_min": "32.73",
+        "boardings": "2",
+        "route_changed_vs_reference": "False",
+        "change_vs_reference": "10.0"
+      },
+      {
+        "sweep": "A",
+        "setting": "P=8",
+        "question": "Q2",
+        "cost_min": "45.99",
+        "boardings": "2",
+        "route_changed_vs_reference": "False",
+        "change_vs_reference": "10.0"
+      },
+      {
+        "sweep": "A",
+        "setting": "P=8",
+        "question": "Q3",
+        "cost_min": "46.14",
+        "boardings": "2",
+        "route_changed_vs_reference": "False",
+        "change_vs_reference": "10.0"
+      },
+      {
+        "sweep": "A",
+        "setting": "P=8",
+        "question": "Q4",
+        "cost_min": "38.87",
+        "boardings": "2",
+        "route_changed_vs_reference": "False",
+        "change_vs_reference": "10.0"
+      },
+      {
+        "sweep": "B",
+        "setting": "x1.5",
+        "question": "Q1",
+        "cost_min": "22.73",
+        "boardings": "2",
+        "route_changed_vs_reference": "False",
+        "change_vs_reference": "0.0"
+      },
+      {
+        "sweep": "B",
+        "setting": "x1.5",
+        "question": "Q2",
+        "cost_min": "36.34",
+        "boardings": "2",
+        "route_changed_vs_reference": "False",
+        "change_vs_reference": "0.35"
+      },
+      {
+        "sweep": "B",
+        "setting": "x1.5",
+        "question": "Q3",
+        "cost_min": "36.49",
+        "boardings": "2",
+        "route_changed_vs_reference": "False",
+        "change_vs_reference": "0.35"
+      },
+      {
+        "sweep": "B",
+        "setting": "x1.5",
+        "question": "Q4",
+        "cost_min": "29.22",
+        "boardings": "2",
+        "route_changed_vs_reference": "False",
+        "change_vs_reference": "0.35"
+      },
+      {
+        "sweep": "B",
+        "setting": "x2",
+        "question": "Q1",
+        "cost_min": "22.73",
+        "boardings": "2",
+        "route_changed_vs_reference": "False",
+        "change_vs_reference": "0.0"
+      },
+      {
+        "sweep": "B",
+        "setting": "x2",
+        "question": "Q2",
+        "cost_min": "36.69",
+        "boardings": "2",
+        "route_changed_vs_reference": "False",
+        "change_vs_reference": "0.7"
+      },
+      {
+        "sweep": "B",
+        "setting": "x2",
+        "question": "Q3",
+        "cost_min": "36.84",
+        "boardings": "2",
+        "route_changed_vs_reference": "False",
+        "change_vs_reference": "0.7"
+      },
+      {
+        "sweep": "B",
+        "setting": "x2",
+        "question": "Q4",
+        "cost_min": "29.57",
+        "boardings": "2",
+        "route_changed_vs_reference": "False",
+        "change_vs_reference": "0.7"
+      },
+      {
+        "sweep": "B",
+        "setting": "x3",
+        "question": "Q1",
+        "cost_min": "22.73",
+        "boardings": "2",
+        "route_changed_vs_reference": "False",
+        "change_vs_reference": "0.0"
+      },
+      {
+        "sweep": "B",
+        "setting": "x3",
+        "question": "Q2",
+        "cost_min": "37.39",
+        "boardings": "2",
+        "route_changed_vs_reference": "False",
+        "change_vs_reference": "1.4"
+      },
+      {
+        "sweep": "B",
+        "setting": "x3",
+        "question": "Q3",
+        "cost_min": "37.54",
+        "boardings": "2",
+        "route_changed_vs_reference": "False",
+        "change_vs_reference": "1.4"
+      },
+      {
+        "sweep": "B",
+        "setting": "x3",
+        "question": "Q4",
+        "cost_min": "30.27",
+        "boardings": "2",
+        "route_changed_vs_reference": "False",
+        "change_vs_reference": "1.4"
+      }
+    ],
+    "bridges_articulation": [
+      {
+        "kind": "bridge",
+        "id_a": "B001",
+        "name_a": "20TH ST & CHARLES ST",
+        "id_b": "B004",
+        "name_b": "22ND ST & CHARLES ST",
+        "touches_degree_1": "True"
+      },
+      {
+        "kind": "bridge",
+        "id_a": "B001",
+        "name_a": "20TH ST & CHARLES ST",
+        "id_b": "B031",
+        "name_b": "CHARLES ST & NORTH AVE",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "bridge",
+        "id_a": "B002",
+        "name_a": "20TH ST & CURTAIN AVE",
+        "id_b": "B014",
+        "name_b": "BONAPARTE AVE & HARFORD RD",
+        "touches_degree_1": "True"
+      },
+      {
+        "kind": "bridge",
+        "id_a": "B003",
+        "name_a": "21ST ST & MARYLAND AVE",
+        "id_b": "B080",
+        "name_b": "MARYLAND AVE & NORTH AVE",
+        "touches_degree_1": "True"
+      },
+      {
+        "kind": "bridge",
+        "id_a": "B007",
+        "name_a": "AISQUITH ST & FEDERAL ST",
+        "id_b": "B009",
+        "name_b": "AISQUITH ST & PRESTON ST",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "bridge",
+        "id_a": "B010",
+        "name_a": "BALTIMORE ARENA & HOPKINS PL",
+        "id_b": "B073",
+        "name_b": "HOPKINS PL & PRATT ST",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "bridge",
+        "id_a": "B010",
+        "name_a": "BALTIMORE ARENA & HOPKINS PL",
+        "id_b": "B077",
+        "name_b": "LEXINGTON ST & LIBERTY ST",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "bridge",
+        "id_a": "B013",
+        "name_a": "BIDDLE ST & MARYLAND AVE",
+        "id_b": "B019",
+        "name_b": "CATHEDRAL ST & EAGER ST",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "bridge",
+        "id_a": "B013",
+        "name_a": "BIDDLE ST & MARYLAND AVE",
+        "id_b": "B082",
+        "name_b": "MARYLAND AVE & PRESTON ST",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "bridge",
+        "id_a": "B017",
+        "name_a": "CAMDEN & CHARLES ST",
+        "id_b": "B027",
+        "name_b": "CHARLES ST & HYATT",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "bridge",
+        "id_a": "B017",
+        "name_a": "CAMDEN & CHARLES ST",
+        "id_b": "B034",
+        "name_b": "CHARLES ST & PRATT ST",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "bridge",
+        "id_a": "B018",
+        "name_a": "CATHEDRAL ST & CENTRE OPP",
+        "id_b": "B020",
+        "name_b": "CATHEDRAL ST & MADISON",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "bridge",
+        "id_a": "B018",
+        "name_a": "CATHEDRAL ST & CENTRE OPP",
+        "id_b": "B021",
+        "name_b": "CATHEDRAL ST & MULBERRY",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "bridge",
+        "id_a": "B019",
+        "name_a": "CATHEDRAL ST & EAGER ST",
+        "id_b": "B020",
+        "name_b": "CATHEDRAL ST & MADISON",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "bridge",
+        "id_a": "B021",
+        "name_a": "CATHEDRAL ST & MULBERRY",
+        "id_b": "B022",
+        "name_b": "CATHEDRAL ST & SARATOGA ST",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "bridge",
+        "id_a": "B022",
+        "name_a": "CATHEDRAL ST & SARATOGA ST",
+        "id_b": "B077",
+        "name_b": "LEXINGTON ST & LIBERTY ST",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "bridge",
+        "id_a": "B027",
+        "name_a": "CHARLES ST & HYATT",
+        "id_b": "B073",
+        "name_b": "HOPKINS PL & PRATT ST",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "bridge",
+        "id_a": "B029",
+        "name_a": "CHARLES ST & LOMBARD ST",
+        "id_b": "B034",
+        "name_b": "CHARLES ST & PRATT ST",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "bridge",
+        "id_a": "B031",
+        "name_a": "CHARLES ST & NORTH AVE",
+        "id_b": "B032",
+        "name_b": "CHARLES ST & PENN STATION",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "bridge",
+        "id_a": "B041",
+        "name_a": "DUE DUNBAR",
+        "id_b": "B042",
+        "name_b": "DUNBAR HIGH SCHOOL",
+        "touches_degree_1": "True"
+      },
+      {
+        "kind": "bridge",
+        "id_a": "B060",
+        "name_a": "FALLS & LANVALE & MARYLAND AVE",
+        "id_b": "B080",
+        "name_b": "MARYLAND AVE & NORTH AVE",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "bridge",
+        "id_a": "B060",
+        "name_a": "FALLS & LANVALE & MARYLAND AVE",
+        "id_b": "B081",
+        "name_b": "MARYLAND AVE & OLIVER ST",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "bridge",
+        "id_a": "B081",
+        "name_a": "MARYLAND AVE & OLIVER ST",
+        "id_b": "B082",
+        "name_b": "MARYLAND AVE & PRESTON ST",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "bridge",
+        "id_a": "L02",
+        "name_a": "Camden Station",
+        "id_b": "L03",
+        "name_b": "Convention Center",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "bridge",
+        "id_a": "L02",
+        "name_a": "Camden Station",
+        "id_b": "L05",
+        "name_b": "Hamburg Street",
+        "touches_degree_1": "True"
+      },
+      {
+        "kind": "bridge",
+        "id_a": "L07",
+        "name_a": "Mt. Royal / MICA",
+        "id_b": "L09",
+        "name_b": "North Avenue",
+        "touches_degree_1": "True"
+      },
+      {
+        "kind": "bridge",
+        "id_a": "M01",
+        "name_a": "CHARLES CENTER METRO",
+        "id_b": "M04",
+        "name_b": "SHOT TOWER METRO",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "bridge",
+        "id_a": "M02",
+        "name_a": "JOHNS HOPKINS METRO",
+        "id_b": "M04",
+        "name_b": "SHOT TOWER METRO",
+        "touches_degree_1": "True"
+      },
+      {
+        "kind": "bridge",
+        "id_a": "M05",
+        "name_a": "STATE CENTER METRO",
+        "id_b": "M06",
+        "name_b": "UPTON METRO",
+        "touches_degree_1": "True"
+      },
+      {
+        "kind": "articulation",
+        "id_a": "B001",
+        "name_a": "20TH ST & CHARLES ST",
+        "id_b": "",
+        "name_b": "",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "articulation",
+        "id_a": "B002",
+        "name_a": "20TH ST & CURTAIN AVE",
+        "id_b": "",
+        "name_b": "",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "articulation",
+        "id_a": "B007",
+        "name_a": "AISQUITH ST & FEDERAL ST",
+        "id_b": "",
+        "name_b": "",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "articulation",
+        "id_a": "B009",
+        "name_a": "AISQUITH ST & PRESTON ST",
+        "id_b": "",
+        "name_b": "",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "articulation",
+        "id_a": "B010",
+        "name_a": "BALTIMORE ARENA & HOPKINS PL",
+        "id_b": "",
+        "name_b": "",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "articulation",
+        "id_a": "B013",
+        "name_a": "BIDDLE ST & MARYLAND AVE",
+        "id_b": "",
+        "name_b": "",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "articulation",
+        "id_a": "B017",
+        "name_a": "CAMDEN & CHARLES ST",
+        "id_b": "",
+        "name_b": "",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "articulation",
+        "id_a": "B018",
+        "name_a": "CATHEDRAL ST & CENTRE OPP",
+        "id_b": "",
+        "name_b": "",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "articulation",
+        "id_a": "B019",
+        "name_a": "CATHEDRAL ST & EAGER ST",
+        "id_b": "",
+        "name_b": "",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "articulation",
+        "id_a": "B020",
+        "name_a": "CATHEDRAL ST & MADISON",
+        "id_b": "",
+        "name_b": "",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "articulation",
+        "id_a": "B021",
+        "name_a": "CATHEDRAL ST & MULBERRY",
+        "id_b": "",
+        "name_b": "",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "articulation",
+        "id_a": "B022",
+        "name_a": "CATHEDRAL ST & SARATOGA ST",
+        "id_b": "",
+        "name_b": "",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "articulation",
+        "id_a": "B027",
+        "name_a": "CHARLES ST & HYATT",
+        "id_b": "",
+        "name_b": "",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "articulation",
+        "id_a": "B029",
+        "name_a": "CHARLES ST & LOMBARD ST",
+        "id_b": "",
+        "name_b": "",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "articulation",
+        "id_a": "B031",
+        "name_a": "CHARLES ST & NORTH AVE",
+        "id_b": "",
+        "name_b": "",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "articulation",
+        "id_a": "B032",
+        "name_a": "CHARLES ST & PENN STATION",
+        "id_b": "",
+        "name_b": "",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "articulation",
+        "id_a": "B034",
+        "name_a": "CHARLES ST & PRATT ST",
+        "id_b": "",
+        "name_b": "",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "articulation",
+        "id_a": "B042",
+        "name_a": "DUNBAR HIGH SCHOOL",
+        "id_b": "",
+        "name_b": "",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "articulation",
+        "id_a": "B060",
+        "name_a": "FALLS & LANVALE & MARYLAND AVE",
+        "id_b": "",
+        "name_b": "",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "articulation",
+        "id_a": "B073",
+        "name_a": "HOPKINS PL & PRATT ST",
+        "id_b": "",
+        "name_b": "",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "articulation",
+        "id_a": "B077",
+        "name_a": "LEXINGTON ST & LIBERTY ST",
+        "id_b": "",
+        "name_b": "",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "articulation",
+        "id_a": "B080",
+        "name_a": "MARYLAND AVE & NORTH AVE",
+        "id_b": "",
+        "name_b": "",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "articulation",
+        "id_a": "B081",
+        "name_a": "MARYLAND AVE & OLIVER ST",
+        "id_b": "",
+        "name_b": "",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "articulation",
+        "id_a": "B082",
+        "name_a": "MARYLAND AVE & PRESTON ST",
+        "id_b": "",
+        "name_b": "",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "articulation",
+        "id_a": "L02",
+        "name_a": "Camden Station",
+        "id_b": "",
+        "name_b": "",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "articulation",
+        "id_a": "L03",
+        "name_a": "Convention Center",
+        "id_b": "",
+        "name_b": "",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "articulation",
+        "id_a": "L07",
+        "name_a": "Mt. Royal / MICA",
+        "id_b": "",
+        "name_b": "",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "articulation",
+        "id_a": "M01",
+        "name_a": "CHARLES CENTER METRO",
+        "id_b": "",
+        "name_b": "",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "articulation",
+        "id_a": "M04",
+        "name_a": "SHOT TOWER METRO",
+        "id_b": "",
+        "name_b": "",
+        "touches_degree_1": "False"
+      },
+      {
+        "kind": "articulation",
+        "id_a": "M05",
+        "name_a": "STATE CENTER METRO",
+        "id_b": "",
+        "name_b": "",
+        "touches_degree_1": "False"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+Baseline: 100 vertices, 196 arcs, components 1, reachable ordered pairs 7018, P=3.0 min
+Baseline question costs: Q1=22.73, Q2=35.99, Q3=36.14, Q4=28.87
+
+1. non-critical vertex closure: B055 (most neighbours, not an articulation point)
+   components 1 -> 1, largest 99, ordered pairs lost 266, mean cost 19.52 -> 19.85 (+0.34), questions {'Q1': '22.73', 'Q2': '37.12', 'Q3': '37.27', 'Q4': '28.87'} 
+2. critical vertex closure: B029 (articulation point cutting off most vertices)
+   components 1 -> 2, largest 82, ordered pairs lost 2597, mean cost 16.55 -> 16.89 (+0.34), questions {'Q1': '22.73', 'Q2': 'unreachable', 'Q3': 'unreachable', 'Q4': '33.85'} 
+3. critical connection closure: B029 - B034 (bridge cutting off most vertices)
+   components 1 -> 2, largest 83, ordered pairs lost 1292, mean cost 17.62 -> 17.62 (+0.00), questions {'Q1': '22.73', 'Q2': '35.99', 'Q3': '36.14', 'Q4': '28.87'} 
+4. non-critical connection closure: ['B016', 'B078'] (used by 3 question routes, not a bridge)
+   components 1 -> 1, largest 100, ordered pairs lost 1410, mean cost 18.77 -> 19.02 (+0.26), questions {'Q1': '22.73', 'Q2': 'unreachable', 'Q3': 'unreachable', 'Q4': '33.85'} 
+5. direction-specific closure: B054 -> B058 only (reverse stays open)
+   components 1 -> 1, largest 100, ordered pairs lost 0, mean cost 19.35 -> 19.90 (+0.55), questions {'Q1': '22.73', 'Q2': '38.44', 'Q3': '38.59', 'Q4': '28.87'} 
+6. weight increase x3: ['B016', 'B078'] (most used connection)
+   components 1 -> 1, largest 100, ordered pairs lost 0, mean cost 19.35 -> 19.67 (+0.32), questions {'Q1': '22.73', 'Q2': '37.39', 'Q3': '37.54', 'Q4': '30.27'} 
+7. mode closure: all Metro arcs
+   components 1 -> 4, largest 97, ordered pairs lost 489, mean cost 19.43 -> 20.92 (+1.49), questions {'Q1': 'unreachable', 'Q2': '35.99', 'Q3': '36.14', 'Q4': '28.87'} possible boundary artefact

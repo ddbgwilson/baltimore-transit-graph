@@ -1,0 +1,4 @@
+PASS test_penalty_sweep
+PASS test_scale_only_touches_target
+PASS test_scaling_changes_route_at_threshold
+3/3 tests passed

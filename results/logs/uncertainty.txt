@@ -1,0 +1,42 @@
+Disrupted connection: ['B016', 'B078'] (used by 3 baseline question routes)
+Reference: P=3, no disruption. Sweep A varies P; sweep B varies the minutes multiplier at P=3.
+
+A P=0    Q1:  15.66 min, 3 boardings, route changed: True
+A P=0    Q2:  28.30 min, 5 boardings, route changed: True
+A P=0    Q3:  28.45 min, 5 boardings, route changed: True
+A P=0    Q4:  22.87 min, 4 boardings, route changed: False
+
+A P=3    Q1:  22.73 min, 2 boardings, route changed: False
+A P=3    Q2:  35.99 min, 2 boardings, route changed: False
+A P=3    Q3:  36.14 min, 2 boardings, route changed: False
+A P=3    Q4:  28.87 min, 2 boardings, route changed: False
+
+A P=8    Q1:  32.73 min, 2 boardings, route changed: False
+A P=8    Q2:  45.99 min, 2 boardings, route changed: False
+A P=8    Q3:  46.14 min, 2 boardings, route changed: False
+A P=8    Q4:  38.87 min, 2 boardings, route changed: False
+
+B x1.5   Q1:  22.73 min, 2 boardings, route changed: False
+B x1.5   Q2:  36.34 min, 2 boardings, route changed: False
+B x1.5   Q3:  36.49 min, 2 boardings, route changed: False
+B x1.5   Q4:  29.22 min, 2 boardings, route changed: False
+
+B x2     Q1:  22.73 min, 2 boardings, route changed: False
+B x2     Q2:  36.69 min, 2 boardings, route changed: False
+B x2     Q3:  36.84 min, 2 boardings, route changed: False
+B x2     Q4:  29.57 min, 2 boardings, route changed: False
+
+B x3     Q1:  22.73 min, 2 boardings, route changed: False
+B x3     Q2:  37.39 min, 2 boardings, route changed: False
+B x3     Q3:  37.54 min, 2 boardings, route changed: False
+B x3     Q4:  30.27 min, 2 boardings, route changed: False
+
+Cost range across each sweep (max - min), a sensitivity measure:
+  sweep A Q1: 17.07 min
+  sweep A Q2: 17.69 min
+  sweep A Q3: 17.69 min
+  sweep A Q4: 16.00 min
+  sweep B Q1: 0.00 min
+  sweep B Q2: 1.05 min
+  sweep B Q3: 1.05 min
+  sweep B Q4: 1.05 min
