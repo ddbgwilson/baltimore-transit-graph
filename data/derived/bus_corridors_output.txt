@@ -1,0 +1,48 @@
+=== representative trips (route | direction | total stops | in-box stops | first -> last in box) ===
+120 White Marsh - Downtown/Hopkins | dir 0 | 22 | 15 | HOWARD ST & PRATT ST fs nb -> WOLFE ST & MCELDERRY ST fs
+120 White Marsh - Downtown/Hopkins | dir 1 | 17 | 16 | WOLFE ST & MCELDERRY ST fs -> HOWARD ST & CAMDEN ST sb
+154 State Center - Carney/Hillendale | dir 0 | 41 | 25 | ENSOR ST & MONUMENT ST sb -> EUTAW ST & PRESTON ST fs sb
+154 State Center - Carney/Hillendale | dir 1 | 33 | 17 | EUTAW ST & PRESTON ST fs sb -> ENSOR ST & MONUMENT ST fs nb
+51 Towson - Downtown | dir 0 | 54 | 14 | MARYLAND AVE & 21ST ST sb -> HOPKINS PL & PRATT ST
+51 Towson - Downtown | dir 1 | 53 | 19 | HOPKINS PL & PRATT ST -> CHARLES ST & 22ND ST nb
+54 State Center - Carney/Hillendale | dir 0 | 62 | 32 | HARFORD RD & BONAPARTE AVE sb -> EUTAW ST & PRESTON ST fs sb
+54 State Center - Carney/Hillendale | dir 1 | 53 | 25 | EUTAW ST & PRESTON ST fs sb -> HARFORD RD & BROADWAY nb
+91 Mondawmin - Sinai Hospital | dir 0 | 53 | 34 | WHITELOCK ST & MADISON AVE fs eb -> Pratt St & Greene St
+91 Mondawmin - Sinai Hospital | dir 1 | 52 | 31 | Pratt St & Greene St -> EUTAW PL & BROOKS LA
+94 Fort McHenry - Sinai Hospital | dir 0 | 67 | 27 | HOWARD ST & 21ST ST sb -> Fort Ave & Woodall St
+94 Fort McHenry - Sinai Hospital | dir 1 | 71 | 28 | Fort Ave & Woodall St -> HOWARD ST & 20TH ST nb
+CityLink ORANGE Essex - West Baltimore MARC | dir 0 | 73 | 22 | Fayette St & Washington St -> FRANKLIN ST & CAREY ST wb
+CityLink ORANGE Essex - West Baltimore MARC | dir 1 | 68 | 20 | MULBERRY ST & CAREY ST eb -> Fayette St & Patterson Park Ave
+
+=== shared stops between routes (stops of A within 50 m of a stop of B) ===
+  2 | 120 White Marsh - Downtown/Hopkins <-> 154 State Center - Carney/Hillendale
+  3 | 120 White Marsh - Downtown/Hopkins <-> 54 State Center - Carney/Hillendale
+  5 | 120 White Marsh - Downtown/Hopkins <-> 91 Mondawmin - Sinai Hospital
+  1 | 120 White Marsh - Downtown/Hopkins <-> 94 Fort McHenry - Sinai Hospital
+  1 | 120 White Marsh - Downtown/Hopkins <-> CityLink ORANGE Essex - West Baltimore MARC
+ 41 | 154 State Center - Carney/Hillendale <-> 54 State Center - Carney/Hillendale
+ 18 | 154 State Center - Carney/Hillendale <-> 91 Mondawmin - Sinai Hospital
+ 21 | 154 State Center - Carney/Hillendale <-> 94 Fort McHenry - Sinai Hospital
+  4 | 51 Towson - Downtown <-> 91 Mondawmin - Sinai Hospital
+  2 | 51 Towson - Downtown <-> 94 Fort McHenry - Sinai Hospital
+ 18 | 54 State Center - Carney/Hillendale <-> 91 Mondawmin - Sinai Hospital
+ 20 | 54 State Center - Carney/Hillendale <-> 94 Fort McHenry - Sinai Hospital
+  8 | 91 Mondawmin - Sinai Hospital <-> 94 Fort McHenry - Sinai Hospital
+
+=== rail stations within 150 m of each candidate route ===
+120 White Marsh - Downtown/Hopkins: Baltimore Arena (University Center); CHARLES CENTER METRO; Convention Center; LEXINGTON MARKET METRO; Lexington Market; Mt. Vernon (Centre Street)
+154 State Center - Carney/Hillendale: Baltimore Arena (University Center); Convention Center; Cultural Center / State Center; LEXINGTON MARKET METRO; Lexington Market; Mt. Vernon (Centre Street); STATE CENTER METRO
+51 Towson - Downtown: Baltimore Arena (University Center); CHARLES CENTER METRO; Penn Station
+54 State Center - Carney/Hillendale: Baltimore Arena (University Center); Convention Center; Cultural Center / State Center; LEXINGTON MARKET METRO; Lexington Market; Mt. Vernon (Centre Street); STATE CENTER METRO
+91 Mondawmin - Sinai Hospital: Baltimore Arena (University Center); Convention Center; Cultural Center / State Center; STATE CENTER METRO
+94 Fort McHenry - Sinai Hospital: Baltimore Arena (University Center); Convention Center; Cultural Center / State Center; LEXINGTON MARKET METRO; Lexington Market; Mt. Vernon (Centre Street); STATE CENTER METRO
+CityLink ORANGE Essex - West Baltimore MARC: Baltimore Arena (University Center); CHARLES CENTER METRO; LEXINGTON MARKET METRO; SHOT TOWER METRO
+
+=== Metro <-> Light Rail pairs within 600 m (walking transfer candidates) ===
+  138 m | LEXINGTON MARKET METRO <-> Lexington Market
+  343 m | LEXINGTON MARKET METRO <-> Baltimore Arena (University Center)
+  367 m | STATE CENTER METRO <-> Cultural Center / State Center
+  469 m | STATE CENTER METRO <-> Mt. Vernon (Centre Street)
+  484 m | CHARLES CENTER METRO <-> Baltimore Arena (University Center)
+  574 m | CHARLES CENTER METRO <-> Lexington Market
+  590 m | LEXINGTON MARKET METRO <-> Mt. Vernon (Centre Street)

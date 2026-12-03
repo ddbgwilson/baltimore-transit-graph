@@ -1,0 +1,197 @@
+from_id,to_id,weight_min,mode,service,edge_id
+B001,B004,0.77,bus,51 Towson - Downtown,E0001
+B002,B007,2.45,bus,54 State Center - Carney/Hillendale,E0002
+B002,B008,1.0,bus,54 State Center - Carney/Hillendale,E0003
+B003,B080,0.62,bus,51 Towson - Downtown,E0004
+B005,B039,0.77,bus,154 State Center - Carney/Hillendale,E0005
+B005,B039,0.47,bus,54 State Center - Carney/Hillendale,E0006
+B006,B043,1.12,bus,54 State Center - Carney/Hillendale,E0007
+B007,B009,0.97,bus,54 State Center - Carney/Hillendale,E0008
+B008,B007,1.4,bus,54 State Center - Carney/Hillendale,E0009
+B009,B006,0.33,bus,54 State Center - Carney/Hillendale,E0010
+B009,B032,5.33,bus,54 State Center - Carney/Hillendale,E0011
+B010,B073,1.5,bus,51 Towson - Downtown,E0012
+B011,B035,0.47,bus,51 Towson - Downtown,E0013
+B012,B068,0.38,bus,54 State Center - Carney/Hillendale,E0014
+B013,B019,1.9,bus,51 Towson - Downtown,E0015
+B014,B002,0.75,bus,54 State Center - Carney/Hillendale,E0016
+B016,B078,0.7,bus,154 State Center - Carney/Hillendale,E0017
+B016,B078,0.7,bus,54 State Center - Carney/Hillendale,E0018
+B017,B034,0.27,bus,51 Towson - Downtown,E0019
+B018,B021,1.45,bus,51 Towson - Downtown,E0020
+B019,B020,1.5,bus,51 Towson - Downtown,E0021
+B020,B018,1.52,bus,51 Towson - Downtown,E0022
+B021,B022,0.68,bus,51 Towson - Downtown,E0023
+B022,B077,1.08,bus,51 Towson - Downtown,E0024
+B023,B052,1.0,bus,154 State Center - Carney/Hillendale,E0025
+B023,B052,0.6,bus,54 State Center - Carney/Hillendale,E0026
+B023,L08,1.96,walk,walking access rail-bus,E0027
+B024,B011,1.1,bus,51 Towson - Downtown,E0028
+B025,B028,0.55,bus,51 Towson - Downtown,E0029
+B025,M01,2.12,walk,walking access rail-bus,E0030
+B026,B030,0.97,bus,51 Towson - Downtown,E0031
+B027,B017,0.33,bus,51 Towson - Downtown,E0032
+B028,B033,0.78,bus,51 Towson - Downtown,E0033
+B029,B037,0.45,bus,51 Towson - Downtown,E0034
+B029,B072,0.8,bus,154 State Center - Carney/Hillendale,E0035
+B029,B072,0.8,bus,54 State Center - Carney/Hillendale,E0036
+B030,B036,0.87,bus,51 Towson - Downtown,E0037
+B031,B001,0.52,bus,51 Towson - Downtown,E0038
+B032,B031,1.3,bus,51 Towson - Downtown,E0039
+B032,B069,10.0,bus,54 State Center - Carney/Hillendale,E0040
+B032,L10,0.15,walk,walking access rail-bus,E0041
+B033,B026,0.92,bus,51 Towson - Downtown,E0042
+B034,B029,0.55,bus,51 Towson - Downtown,E0043
+B035,B032,1.5,bus,51 Towson - Downtown,E0044
+B036,B024,0.55,bus,51 Towson - Downtown,E0045
+B037,B025,0.82,bus,51 Towson - Downtown,E0046
+B037,M01,2.29,walk,walking access rail-bus,E0047
+B038,B070,0.78,bus,154 State Center - Carney/Hillendale,E0048
+B038,B070,0.48,bus,54 State Center - Carney/Hillendale,E0049
+B039,B076,3.2,bus,154 State Center - Carney/Hillendale,E0050
+B039,B076,1.97,bus,54 State Center - Carney/Hillendale,E0051
+B040,B049,0.98,bus,154 State Center - Carney/Hillendale,E0052
+B040,B049,0.57,bus,54 State Center - Carney/Hillendale,E0053
+B040,L08,2.11,walk,walking access rail-bus,E0054
+B041,B042,0.0,bus,54 State Center - Carney/Hillendale,E0055
+B042,B044,0.83,bus,54 State Center - Carney/Hillendale,E0056
+B043,B012,1.03,bus,54 State Center - Carney/Hillendale,E0057
+B043,B045,0.68,bus,54 State Center - Carney/Hillendale,E0058
+B044,B046,1.2,bus,154 State Center - Carney/Hillendale,E0059
+B044,B046,0.63,bus,54 State Center - Carney/Hillendale,E0060
+B045,B043,0.45,bus,54 State Center - Carney/Hillendale,E0061
+B045,B046,0.4,bus,54 State Center - Carney/Hillendale,E0062
+B046,B038,1.68,bus,154 State Center - Carney/Hillendale,E0063
+B046,B038,1.03,bus,54 State Center - Carney/Hillendale,E0064
+B046,B042,3.22,bus,54 State Center - Carney/Hillendale,E0065
+B046,B045,0.38,bus,54 State Center - Carney/Hillendale,E0066
+B047,B057,1.9,bus,154 State Center - Carney/Hillendale,E0067
+B047,B057,1.15,bus,54 State Center - Carney/Hillendale,E0068
+B047,L06,2.41,walk,walking access rail-bus,E0069
+B047,M03,0.24,walk,walking access rail-bus,E0070
+B048,B023,1.05,bus,154 State Center - Carney/Hillendale,E0071
+B048,B023,0.65,bus,54 State Center - Carney/Hillendale,E0072
+B049,B054,0.92,bus,154 State Center - Carney/Hillendale,E0073
+B049,B054,0.52,bus,54 State Center - Carney/Hillendale,E0074
+B050,B058,1.0,bus,154 State Center - Carney/Hillendale,E0075
+B050,B058,0.98,bus,54 State Center - Carney/Hillendale,E0076
+B050,L06,2.08,walk,walking access rail-bus,E0077
+B050,M03,0.17,walk,walking access rail-bus,E0078
+B051,B040,1.4,bus,154 State Center - Carney/Hillendale,E0079
+B051,B040,0.8,bus,54 State Center - Carney/Hillendale,E0080
+B052,B053,1.43,bus,154 State Center - Carney/Hillendale,E0081
+B052,B053,0.87,bus,54 State Center - Carney/Hillendale,E0082
+B053,B055,1.23,bus,154 State Center - Carney/Hillendale,E0083
+B053,B055,0.75,bus,54 State Center - Carney/Hillendale,E0084
+B053,M05,1.69,walk,walking access rail-bus,E0085
+B054,B048,0.52,bus,154 State Center - Carney/Hillendale,E0086
+B054,B058,0.63,bus,154 State Center - Carney/Hillendale,E0087
+B054,B058,0.37,bus,54 State Center - Carney/Hillendale,E0088
+B055,B005,0.82,bus,154 State Center - Carney/Hillendale,E0089
+B055,B005,0.5,bus,54 State Center - Carney/Hillendale,E0090
+B055,B051,1.95,bus,154 State Center - Carney/Hillendale,E0091
+B055,B051,1.12,bus,54 State Center - Carney/Hillendale,E0092
+B055,M05,1.14,walk,walking access rail-bus,E0093
+B056,B050,1.72,bus,154 State Center - Carney/Hillendale,E0094
+B056,B050,1.72,bus,54 State Center - Carney/Hillendale,E0095
+B056,L01,1.88,walk,walking access rail-bus,E0096
+B057,B075,2.32,bus,154 State Center - Carney/Hillendale,E0097
+B057,B075,1.77,bus,54 State Center - Carney/Hillendale,E0098
+B058,B047,0.9,bus,154 State Center - Carney/Hillendale,E0099
+B058,B047,0.52,bus,54 State Center - Carney/Hillendale,E0100
+B058,B048,0.72,bus,54 State Center - Carney/Hillendale,E0101
+B058,B054,0.63,bus,154 State Center - Carney/Hillendale,E0102
+B058,B055,7.0,bus,54 State Center - Carney/Hillendale,E0103
+B059,B044,1.33,bus,154 State Center - Carney/Hillendale,E0104
+B059,B044,0.73,bus,54 State Center - Carney/Hillendale,E0105
+B060,B081,1.38,bus,51 Towson - Downtown,E0106
+B061,B064,0.97,bus,154 State Center - Carney/Hillendale,E0107
+B061,B064,0.95,bus,54 State Center - Carney/Hillendale,E0108
+B062,B084,0.98,bus,154 State Center - Carney/Hillendale,E0109
+B062,B084,0.98,bus,54 State Center - Carney/Hillendale,E0110
+B063,B067,0.92,bus,54 State Center - Carney/Hillendale,E0111
+B064,B059,1.77,bus,154 State Center - Carney/Hillendale,E0112
+B064,B059,0.98,bus,54 State Center - Carney/Hillendale,E0113
+B065,B061,1.75,bus,154 State Center - Carney/Hillendale,E0114
+B065,B061,1.63,bus,54 State Center - Carney/Hillendale,E0115
+B066,B062,1.05,bus,154 State Center - Carney/Hillendale,E0116
+B066,B062,1.05,bus,54 State Center - Carney/Hillendale,E0117
+B067,B015,0.3,bus,54 State Center - Carney/Hillendale,E0118
+B067,B069,0.38,bus,54 State Center - Carney/Hillendale,E0119
+B068,B063,1.1,bus,54 State Center - Carney/Hillendale,E0120
+B069,B015,0.45,bus,54 State Center - Carney/Hillendale,E0121
+B070,B071,0.87,bus,154 State Center - Carney/Hillendale,E0122
+B070,B071,0.53,bus,54 State Center - Carney/Hillendale,E0123
+B071,B066,1.62,bus,154 State Center - Carney/Hillendale,E0124
+B071,B066,1.05,bus,54 State Center - Carney/Hillendale,E0125
+B072,B074,0.67,bus,154 State Center - Carney/Hillendale,E0126
+B072,B074,0.65,bus,54 State Center - Carney/Hillendale,E0127
+B073,B027,2.58,bus,51 Towson - Downtown,E0128
+B074,B056,1.42,bus,154 State Center - Carney/Hillendale,E0129
+B074,B056,1.4,bus,54 State Center - Carney/Hillendale,E0130
+B074,L01,1.99,walk,walking access rail-bus,E0131
+B075,B083,1.2,bus,154 State Center - Carney/Hillendale,E0132
+B075,B083,1.12,bus,54 State Center - Carney/Hillendale,E0133
+B075,L03,0.76,walk,walking access rail-bus,E0134
+B076,B055,2.35,bus,154 State Center - Carney/Hillendale,E0135
+B076,B055,1.48,bus,54 State Center - Carney/Hillendale,E0136
+B076,L04,0.58,walk,walking access rail-bus,E0137
+B077,B010,2.18,bus,51 Towson - Downtown,E0138
+B078,B029,0.98,bus,154 State Center - Carney/Hillendale,E0139
+B078,B029,0.98,bus,54 State Center - Carney/Hillendale,E0140
+B079,B065,2.58,bus,154 State Center - Carney/Hillendale,E0141
+B079,B065,2.42,bus,54 State Center - Carney/Hillendale,E0142
+B080,B060,1.65,bus,51 Towson - Downtown,E0143
+B081,B082,1.45,bus,51 Towson - Downtown,E0144
+B082,B013,0.7,bus,51 Towson - Downtown,E0145
+B083,B079,1.2,bus,154 State Center - Carney/Hillendale,E0146
+B083,B079,1.12,bus,54 State Center - Carney/Hillendale,E0147
+B084,B016,0.73,bus,154 State Center - Carney/Hillendale,E0148
+B084,B016,0.73,bus,54 State Center - Carney/Hillendale,E0149
+L01,B056,1.88,walk,walking access rail-bus,E0150
+L01,B074,1.99,walk,walking access rail-bus,E0151
+L01,L03,2.0,light_rail,LIGHT RAILLINK BWI Airport / Glen Burnie - Hunt Valley,E0152
+L01,L06,2.6,light_rail,LIGHT RAILLINK BWI Airport / Glen Burnie - Hunt Valley,E0153
+L02,L03,2.0,light_rail,LIGHT RAILLINK BWI Airport / Glen Burnie - Hunt Valley,E0154
+L02,L05,2.0,light_rail,LIGHT RAILLINK BWI Airport / Glen Burnie - Hunt Valley,E0155
+L03,B075,0.76,walk,walking access rail-bus,E0156
+L03,L01,2.4,light_rail,LIGHT RAILLINK BWI Airport / Glen Burnie - Hunt Valley,E0157
+L03,L02,2.0,light_rail,LIGHT RAILLINK BWI Airport / Glen Burnie - Hunt Valley,E0158
+L04,B076,0.58,walk,walking access rail-bus,E0159
+L04,L07,2.0,light_rail,LIGHT RAILLINK BWI Airport / Glen Burnie - Hunt Valley,E0160
+L04,L08,3.0,light_rail,LIGHT RAILLINK BWI Airport / Glen Burnie - Hunt Valley,E0161
+L04,M05,5.96,walk,walking transfer rail-rail,E0162
+L05,L02,2.0,light_rail,LIGHT RAILLINK BWI Airport / Glen Burnie - Hunt Valley,E0163
+L06,B047,2.41,walk,walking access rail-bus,E0164
+L06,B050,2.08,walk,walking access rail-bus,E0165
+L06,L01,3.0,light_rail,LIGHT RAILLINK BWI Airport / Glen Burnie - Hunt Valley,E0166
+L06,L08,3.0,light_rail,LIGHT RAILLINK BWI Airport / Glen Burnie - Hunt Valley,E0167
+L06,M03,2.24,walk,walking transfer rail-rail,E0168
+L07,L04,2.0,light_rail,LIGHT RAILLINK BWI Airport / Glen Burnie - Hunt Valley,E0169
+L07,L09,2.0,light_rail,LIGHT RAILLINK BWI Airport / Glen Burnie - Hunt Valley,E0170
+L07,L10,1.0,light_rail,LIGHT RAILLINK BWI Airport / Glen Burnie - Hunt Valley,E0171
+L08,B023,1.96,walk,walking access rail-bus,E0172
+L08,B040,2.11,walk,walking access rail-bus,E0173
+L08,L04,3.0,light_rail,LIGHT RAILLINK BWI Airport / Glen Burnie - Hunt Valley,E0174
+L08,L06,3.0,light_rail,LIGHT RAILLINK BWI Airport / Glen Burnie - Hunt Valley,E0175
+L09,L07,2.0,light_rail,LIGHT RAILLINK BWI Airport / Glen Burnie - Hunt Valley,E0176
+L10,B032,0.15,walk,walking access rail-bus,E0177
+L10,L07,2.0,light_rail,LIGHT RAILLINK BWI Airport / Glen Burnie - Hunt Valley,E0178
+M01,B025,2.12,walk,walking access rail-bus,E0179
+M01,B037,2.29,walk,walking access rail-bus,E0180
+M01,M03,0.83,metro,METRO SUBWAYLINK Owings Mills - Johns Hopkins,E0181
+M01,M04,1.83,metro,METRO SUBWAYLINK Owings Mills - Johns Hopkins,E0182
+M02,M04,2.0,metro,METRO SUBWAYLINK Owings Mills - Johns Hopkins,E0183
+M03,B047,0.24,walk,walking access rail-bus,E0184
+M03,B050,0.17,walk,walking access rail-bus,E0185
+M03,L06,2.24,walk,walking transfer rail-rail,E0186
+M03,M01,1.83,metro,METRO SUBWAYLINK Owings Mills - Johns Hopkins,E0187
+M03,M05,1.83,metro,METRO SUBWAYLINK Owings Mills - Johns Hopkins,E0188
+M04,M01,1.83,metro,METRO SUBWAYLINK Owings Mills - Johns Hopkins,E0189
+M04,M02,1.83,metro,METRO SUBWAYLINK Owings Mills - Johns Hopkins,E0190
+M05,B053,1.69,walk,walking access rail-bus,E0191
+M05,B055,1.14,walk,walking access rail-bus,E0192
+M05,L04,5.96,walk,walking transfer rail-rail,E0193
+M05,M03,0.83,metro,METRO SUBWAYLINK Owings Mills - Johns Hopkins,E0194
+M05,M06,1.83,metro,METRO SUBWAYLINK Owings Mills - Johns Hopkins,E0195
+M06,M05,1.83,metro,METRO SUBWAYLINK Owings Mills - Johns Hopkins,E0196
