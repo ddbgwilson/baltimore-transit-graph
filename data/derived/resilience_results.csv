@@ -1,0 +1,8 @@
+id,intervention,target,components,largest_component,pairs_lost,mean_cost_before,mean_cost_after,mean_change_min,Q1_cost,Q2_cost,Q3_cost,Q4_cost,flag
+1,non-critical vertex closure,"B055 (most neighbours, not an articulation point)",1,99,266,19.516,19.852,0.336,22.73,37.12,37.27,28.87,
+2,critical vertex closure,B029 (articulation point cutting off most vertices),2,82,2597,16.549,16.889,0.34,22.73,unreachable,unreachable,33.85,
+3,critical connection closure,B029 - B034 (bridge cutting off most vertices),2,83,1292,17.619,17.619,0.0,22.73,35.99,36.14,28.87,
+4,non-critical connection closure,"['B016', 'B078'] (used by 3 question routes, not a bridge)",1,100,1410,18.766,19.023,0.258,22.73,unreachable,unreachable,33.85,
+5,direction-specific closure,B054 -> B058 only (reverse stays open),1,100,0,19.35,19.897,0.548,22.73,38.44,38.59,28.87,
+6,weight increase x3,"['B016', 'B078'] (most used connection)",1,100,0,19.35,19.668,0.318,22.73,37.39,37.54,30.27,
+7,mode closure,all Metro arcs,4,97,489,19.431,20.921,1.49,unreachable,35.99,36.14,28.87,possible boundary artefact
