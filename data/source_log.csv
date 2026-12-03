@@ -1,0 +1,4 @@
+source_name,url,retrieval_date,file_name,notes
+MDOT MTA Metro SubwayLink static GTFS,https://feeds.mta.maryland.gov/gtfs/metro,2026-12-03,data/raw/mdotmta_gtfs_metro.zip,downloaded manually
+MDOT MTA Light RailLink static GTFS,https://feeds.mta.maryland.gov/gtfs/light-rail,2026-12-03,data/raw/mdotmta_gtfs_lightrail.zip,downloaded manually
+MDOT MTA Local Bus static GTFS,https://feeds.mta.maryland.gov/gtfs/local-bus,2026-12-03,data/raw/mdotmta_gtfs_localbus.zip,downloaded manually
